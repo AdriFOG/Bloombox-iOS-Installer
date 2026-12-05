@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instalar BloomBox · Prototipo</title>
+<style>
+:root{color-scheme:dark;background:#171225;color:#fff7ff;font:16px/1.5 system-ui,sans-serif}
+*{box-sizing:border-box}main{max-width:30rem;margin:9vh auto;padding:1rem}
+section{border:1px solid #ab8ddb52;border-radius:22px;background:#28203a;padding:1.25rem}
+h1{margin:.4rem 0;font-size:1.65rem} p{margin:.5rem 0 1rem} a{color:#e2c9ff}
+small{color:#e7d1fa}button{font:inherit;font-weight:700;background:#e0c8ff;color:#241235;border:0;border-radius:13px;min-height:46px;width:100%;padding:9px;cursor:pointer}
+output{display:block;overflow-wrap:anywhere}button:focus-visible,a:focus-visible{outline:2px solid white;outline-offset:3px}
+</style>
+<main><section aria-labelledby="title">
+<small>VISTA DE PRUEBA · NO INSTALA APPS</small>
+<h1 id="title">Instalar BloomBox</h1>
+<p>BloomBox 4.2.0 · IPA oficial · 70.6 MB</p>
+<p>Así se vería BloomBox preseleccionado. El paso final de instalación y firma sigue en siboot.</p>
+<button type="button" id="copy">Copiar enlace oficial</button>
+<output id="status" aria-live="polite"></output>
+<p><a href="../../">Abrir la guía que funciona hoy</a></p>
+</section></main>
+<script>
+const packageInfo=Object.freeze({"name":"BloomBox","version":"4.2.0","url":"https://github.com/AdriFOG/Bloombox-iOS/releases/download/v4.2.0/BloomBox-SideStore-unsigned.ipa","bytes":70602261,"digest":"sha256:4b00a5dae2eeb10c842b74bb925ae779f375b697b48ee55f60fb304c9b1ddfab"});
+const copy=document.getElementById("copy");
+const status=document.getElementById("status");
+copy.addEventListener("click",async()=>{
+  try {
+    await navigator.clipboard.writeText(packageInfo.url);
+    status.textContent="Enlace copiado. En siboot, elige Custom .ipa → Get.";
+  } catch {
+    status.textContent="Copia este enlace: "+packageInfo.url;
+  }
+});
+</script></html>
