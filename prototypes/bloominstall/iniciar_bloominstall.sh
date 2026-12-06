@@ -49,5 +49,5 @@ else
 fi
 
 # The helper verifies the actual installed archive even if the bootstrap gave
-# a false success status, then adds the source and opens the official launcher.
-python3 "$helper" --abrir
+# a false success status, then adds the source and opens the original interface on the BloomBox card.
+python3 "$helper" --ficha
