@@ -279,7 +279,7 @@ html[data-consent=false] #wizard #command,html[data-consent=false] #wizard #loca
 <div class="landing-brand"><div class="landing-identity"><img class="hero-mascot" src="assets/bloom-floating.svg" alt="" width="80" height="80"><span>BloomBox <small>Installer</small></span></div><h1 data-t="newHero">Tu iPhone, a tu manera.</h1><p class="landing-tagline" data-t="newIntro">Juegos, emuladores y aplicaciones. Todo en un mismo lugar.</p></div>
 <div class="landing-actions"><button type="button" class="primary hero-cta" id="begin"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10 18h4"/></svg><span class="cta-text"><strong data-t="newInstall">Instalar sin PC</strong><small data-t="newInstallHint">Te guiamos paso a paso</small></span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
 <a id="landing-ipa" class="action quick-ipa" href="https://github.com/AdriFOG/Bloombox-iOS/releases/download/v4.2.0/BloomBox-SideStore-unsigned.ipa" download="BloomBox-SideStore-unsigned.ipa" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span class="cta-text"><strong data-t="newIPA">Descargar IPA</strong><small id="landing-release-label" data-t="newIPAHelp">Versión estable</small></span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></a></div>
-<div class="landing-stats"><div><strong id="landing-visits">—</strong><span data-t="newVisits">Visitas</span><small data-t="newVisitsHelp">Total acumulado</small></div><div class="star-stat"><a id="landing-stars-link" class="star-stat-link" href="https://github.com/AdriFOG/Bloombox-iOS" target="_blank" rel="noopener noreferrer"><span class="star-stat-value"><svg aria-hidden="true" viewBox="0 0 24 24" fill="#ffc84d" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96L12 2.5Z"/><path d="m12 5.3-2 4-3 .45" fill="none" stroke="#fff5ce" stroke-linecap="round"/></svg><strong id="landing-stars">—</strong></span><span data-t="newStars">Estrellas</span><small data-t="newStarsHelp">Apoya en GitHub</small></a></div><div><button type="button" id="landing-downloads-open" class="download-stat-button" aria-haspopup="dialog" aria-controls="downloads-dialog"><strong id="landing-downloads">—</strong><span><span data-t="newDownloads">Descargas</span> <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span><small data-t="newDownloadScope">Total · ver por versión</small></button></div></div>
+<div class="landing-stats"><div><button id="landing-visits-retry" class="download-stat-button" type="button" aria-label="Actualizar visitas"><strong id="landing-visits" aria-live="polite">—</strong><span data-t="newVisits">Visitas</span><small id="landing-visits-status">Cargando…</small></button></div><div class="star-stat"><a id="landing-stars-link" class="star-stat-link" href="https://github.com/AdriFOG/Bloombox-iOS" target="_blank" rel="noopener noreferrer"><span class="star-stat-value"><svg aria-hidden="true" viewBox="0 0 24 24" fill="#ffc84d" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96L12 2.5Z"/><path d="m12 5.3-2 4-3 .45" fill="none" stroke="#fff5ce" stroke-linecap="round"/></svg><strong id="landing-stars">—</strong></span><span data-t="newStars">Estrellas</span><small data-t="newStarsHelp">Apoya en GitHub</small></a></div><div><button type="button" id="landing-downloads-open" class="download-stat-button" aria-haspopup="dialog" aria-controls="downloads-dialog"><strong id="landing-downloads">—</strong><span><span data-t="newDownloads">Descargas</span> <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span><small data-t="newDownloadScope">Total · ver por versión</small></button></div></div>
 <div class="landing-showcase"><div class="showcase-heading"><h2 data-t="showcaseTitle">Descubre BloomBox</h2><span data-t="showcaseSwipe">Desliza</span></div><div class="showcase-strip" id="showcase-strip" tabindex="0" role="region" aria-label="Capturas de BloomBox"><figure class="showcase-card wide-shot"><img src="assets/showcase/gamebox.webp" width="480" height="222" loading="eager" decoding="async" alt="GameBox" data-showcase-alt="showcaseGameBox"><figcaption data-t="showcaseGameBox">GameBox</figcaption></figure><figure class="showcase-card wide-shot"><img src="assets/showcase/dualsense.webp" width="480" height="222" loading="eager" decoding="async" alt="DualSense · Nikaido Studio" data-showcase-alt="showcaseDualSense"><figcaption data-t="showcaseDualSense">DualSense · Nikaido Studio</figcaption></figure><figure class="showcase-card"><img src="https://raw.githubusercontent.com/AdriFOG/Bloombox-iOS/3654f326d8ba5226d94393070c0509c6058b3185/screenshots/showcase/home-2026-11.jpg" width="709" height="1536" loading="eager" decoding="async" alt="Escritorio" data-showcase-alt="showcaseHome"><figcaption data-t="showcaseHome">Escritorio</figcaption></figure><figure class="showcase-card"><img src="https://raw.githubusercontent.com/AdriFOG/Bloombox-iOS/3654f326d8ba5226d94393070c0509c6058b3185/screenshots/showcase/nova-home-2026-11.jpg" width="709" height="1536" loading="eager" decoding="async" alt="Nova Launcher" data-showcase-alt="showcaseNova"><figcaption data-t="showcaseNova">Nova Launcher</figcaption></figure><figure class="showcase-card"><img src="https://raw.githubusercontent.com/AdriFOG/Bloombox-iOS/3654f326d8ba5226d94393070c0509c6058b3185/screenshots/showcase/nova-drawer-2026-11.jpg" width="709" height="1536" loading="lazy" decoding="async" alt="Cajón de apps" data-showcase-alt="showcaseDrawer"><figcaption data-t="showcaseDrawer">Cajón de apps</figcaption></figure><figure class="showcase-card"><img src="https://raw.githubusercontent.com/AdriFOG/Bloombox-iOS/3654f326d8ba5226d94393070c0509c6058b3185/screenshots/showcase/app-library-2026-11.jpg" width="709" height="1536" loading="lazy" decoding="async" alt="Biblioteca" data-showcase-alt="showcaseLibrary"><figcaption data-t="showcaseLibrary">Biblioteca</figcaption></figure><figure class="showcase-card"><img src="https://raw.githubusercontent.com/AdriFOG/Bloombox-iOS/3654f326d8ba5226d94393070c0509c6058b3185/screenshots/showcase/profiles-news-2026-11.jpg" width="709" height="1536" loading="lazy" decoding="async" alt="Perfiles y noticias" data-showcase-alt="showcaseProfiles"><figcaption data-t="showcaseProfiles">Perfiles y noticias</figcaption></figure><figure class="showcase-card"><img src="https://raw.githubusercontent.com/AdriFOG/Bloombox-iOS/3654f326d8ba5226d94393070c0509c6058b3185/screenshots/showcase/modules-2026-11.jpg" width="709" height="1536" loading="lazy" decoding="async" alt="Módulos" data-showcase-alt="showcaseModules"><figcaption data-t="showcaseModules">Módulos</figcaption></figure></div><div class="showcase-controls"><button id="showcase-prev" type="button" aria-label="Anterior"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6 6-6-6 6-6"/></svg></button><span id="showcase-position" aria-hidden="true"></span><button id="showcase-toggle" type="button" aria-label="Pausar carrusel">Ⅱ</button><button id="showcase-next" type="button" aria-label="Siguiente"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div></div>
 <nav class="landing-round-links" aria-label="Recursos"><a href="development.html"><span class="round-symbol"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></svg></span><span>Roadmap</span></a><a href="https://github.com/AdriFOG/Bloombox-iOS-Installer" target="_blank" rel="noopener noreferrer"><span class="round-symbol"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" focusable="false"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.08c-3.1.67-3.75-1.32-3.75-1.32-.51-1.3-1.24-1.64-1.24-1.64-1.02-.7.07-.69.07-.69 1.12.08 1.71 1.15 1.71 1.15 1 .1.99 2.06 3.26 1.25.1-.73.39-1.23.71-1.51-2.47-.28-5.07-1.23-5.07-5.53 0-1.23.44-2.23 1.15-3.01-.12-.28-.5-1.43.11-2.98 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.55.23 2.7.11 2.98.72.78 1.15 1.78 1.15 3.01 0 4.31-2.61 5.24-5.1 5.52.4.35.76 1.03.76 2.08v3.77c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/></svg></span><span>GitHub</span></a><button id="guide" type="button"><span class="round-symbol"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 12 7-12 7z"/></svg></span><span data-t="newTutorials">Tutoriales</span></button></nav>
 <div class="landing-req"><p class="landing-req-title" data-t="requirementsShort">Requisitos · iOS 27+</p><p class="landing-requirements" data-t="landingRequirements">Requiere iOS 27+, a‑Shell mini, LocalDevVPN y modo de desarrollador.</p></div><p class="hint landing-disclaimer" data-t="shellWarning">Open Minis ya no está disponible en la App Store. La ruta con a‑Shell mini es experimental: se comprobó que siboot reconoce la IPA, no la instalación completa desde cero.</p><a class="back" href="https://docs.sidestore.io/docs/installation/prerequisites.html" rel="noopener"><span data-t="shellOlder">¿iOS 26 o anterior? Guía de SideStore con computadora.</span></a>
@@ -431,6 +431,7 @@ const quickAssets=new Map();
 const quickRepos=['Bloombox-iOS','MediaBloom-iOS'];
 let warmedQuickIPA=false, landingDownloadCount=null, landingVisitCount=null, landingStarCount=null, landingReleaseTag='';
 let starsLoading=false,starsUpdated=0;
+let visitsState='loading',visitsError='';
 function renderLandingStars(){
   $('landing-stars').textContent=landingStarCount===null?'—':landingStarCount.toLocaleString(language==='es'?'es-MX':'en-US');
 }
@@ -499,7 +500,7 @@ $('downloads-close').addEventListener('click',()=>$('downloads-dialog').close())
 $('downloads-retry').addEventListener('click',()=>void refreshDownloadStats(true));
 function renderLandingStats(){
   renderLandingStars();
-  $('landing-visits').textContent=landingVisitCount===null?'—':landingVisitCount.toLocaleString(language==='es'?'es-MX':'en-US');
+  renderLandingVisits();
   renderDownloadStats();
   if(landingReleaseTag)$('landing-release-label').textContent=landingReleaseTag;
   $('showcase-strip').setAttribute('aria-label',language==='es'?'Capturas de BloomBox':'BloomBox screenshots');
@@ -644,24 +645,55 @@ for(const details of document.querySelectorAll('.tutorial')){details.addEventLis
 if(!$('landing').hidden)warmQuickIPA();
 void refreshDownloadStats();
 setInterval(()=>{if(!document.hidden&&!$('landing').hidden)void refreshDownloadStats()},300000);
-let visitsLoading=false;
-async function refreshLandingVisits(){
-  if(visitsLoading||document.hidden)return;
-  visitsLoading=true;
-  const controller=new AbortController();
-  const timer=setTimeout(()=>controller.abort(),5000);
-  try{
-    const response=await fetch('https://bloombox-ios.goatcounter.com/counter/TOTAL.json',{signal:controller.signal,credentials:'omit'});
-    if(!response.ok)throw Error('Counter unavailable');
-    const {count}=await response.json();
-    if(typeof count!=='string'||!/^\d+(?:[, .\u00a0\u202f]\d{3})*$/.test(count))return;
-    const value=Number(count.replace(/[^0-9]/g,''));
-    if(Number.isSafeInteger(value)&&value>=0){landingVisitCount=value;renderLandingStats()}
-  }catch{}finally{clearTimeout(timer);visitsLoading=false}
+const visitsURL='https://bloombox-ios.goatcounter.com/counter/TOTAL.json';
+const visitsCacheKey='bloombox-public-visit-total-v1';
+let visitsLoading=false,visitsRetryTimer=0;
+function parseVisitCount(count){
+  if(typeof count==='number')return Number.isSafeInteger(count)&&count>=0?count:null;
+  if(typeof count!=='string')return null;
+  const clean=count.trim();
+  if(!/^\d+(?:[, .\u00a0\u202f]\d{3})*$/.test(clean))return null;
+  const value=Number(clean.replace(/[^0-9]/g,''));
+  return Number.isSafeInteger(value)&&value>=0?value:null;
 }
+function renderLandingVisits(){
+  const spanish=language==='es',button=$('landing-visits-retry');
+  $('landing-visits').textContent=landingVisitCount===null?'—':landingVisitCount.toLocaleString(spanish?'es-MX':'en-US');
+  const labels=spanish?{loading:'Cargando…',ready:'Total acumulado',cached:'Último dato · reintentar',error:'No disponible · reintentar'}:{loading:'Loading…',ready:'All-time total',cached:'Last known · retry',error:'Unavailable · retry'};
+  $('landing-visits-status').textContent=labels[visitsState];
+  button.setAttribute('aria-label',spanish?'Actualizar visitas':'Refresh visits');
+  button.title=visitsError||(spanish?'Toca para actualizar':'Tap to refresh');
+}
+async function refreshLandingVisits(retry=true){
+  if(visitsLoading||document.hidden)return;
+  clearTimeout(visitsRetryTimer);
+  visitsLoading=true;
+  if(landingVisitCount===null){visitsState='loading';renderLandingVisits()}
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),12000);
+  try{
+    const response=await fetch(visitsURL,{signal:controller.signal,credentials:'omit'});
+    if(!response.ok)throw Error('GoatCounter HTTP '+response.status);
+    const data=await response.json(),value=parseVisitCount(data?.count);
+    if(value===null)throw Error('GoatCounter: invalid count');
+    landingVisitCount=value;
+    visitsState='ready';visitsError='';
+    try{localStorage.setItem(visitsCacheKey,String(value))}catch{}
+  }catch(error){
+    visitsState=landingVisitCount===null?'error':'cached';
+    visitsError=error?.name==='AbortError'?'GoatCounter: timeout':String(error?.message||error);
+    console.warn('BloomBox visit counter:',visitsError);
+    if(retry)visitsRetryTimer=setTimeout(()=>void refreshLandingVisits(false),15000);
+  }finally{
+    clearTimeout(timer);visitsLoading=false;renderLandingVisits();
+  }
+}
+try{const cached=parseVisitCount(localStorage.getItem(visitsCacheKey));if(cached!==null){landingVisitCount=cached;visitsState='cached'}}catch{}
+$('landing-visits-retry').addEventListener('click',()=>void refreshLandingVisits());
+renderLandingVisits();
 void refreshLandingVisits();
 void refreshLandingStars();
-setInterval(refreshLandingVisits,300000);
+setInterval(()=>void refreshLandingVisits(),300000);
 setInterval(refreshLandingStars,300000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){void refreshLandingVisits();void refreshLandingStars()}});
 requestAnimationFrame(updateShowcase);
