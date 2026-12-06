@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>BloomBox · Primera instalación</title>
+<link rel="stylesheet" href="style.css">
+<main>
+  <h1>BloomBox</h1>
+  <p>Versión completa 4.2.0 · 70,6 MB</p>
+  <p>La instalación directa está pendiente de una distribución autorizada por iOS. Puedes guardar la IPA sin firmar y comprobar que es la oficial.</p>
+  <a href="https://github.com/AdriFOG/Bloombox-iOS/releases/download/v4.2.0/BloomBox-SideStore-unsigned.ipa">Descargar IPA oficial</a>
+  <section aria-labelledby="check">
+    <h2 id="check">Verificar en este dispositivo</h2>
+    <label for="ipa">Selecciona la IPA desde Archivos.</label>
+    <input type="file" id="ipa" accept=".ipa">
+    <button type="button" id="verify" disabled>Confirmar y verificar</button>
+    <p id="status" role="status" aria-live="polite"></p>
+    <noscript>Activa JavaScript para verificar el archivo en este dispositivo.</noscript>
+  </section>
+</main>
+<script src="verify.js" defer></script>
+</html>
