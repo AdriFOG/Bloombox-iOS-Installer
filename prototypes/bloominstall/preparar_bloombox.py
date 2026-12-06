@@ -11,6 +11,7 @@ from tempfile import mkstemp
 from zipfile import ZipFile
 
 ZIP_SHA256 = "6f696923727d3318984f2ee0fa9cc7e740f0f5f236e7f9ae34a75fd1739b7abe"
+BOOTSTRAP_SHA256 = "5a9a4d0d73ec42f75bc6c70bf4f53c1ec0bc002b4b338ecd74ae6074e39405a3"
 SOURCE = {
     "name": "BloomInstall",
     "url": "https://raw.githubusercontent.com/AdriFOG/Bloombox-iOS-Installer/"
@@ -102,7 +103,17 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--simular", action="store_true", help="revisa sin escribir ni abrir siboot")
     mode.add_argument("--abrir", action="store_true", help="agrega la fuente y abre el siboot original")
+    mode.add_argument("--verificar-bootstrap", type=Path, metavar="ARCHIVO",
+                      help="comprueba el instalador oficial de siboot sin ejecutarlo")
     options = parser.parse_args()
+    if options.verificar_bootstrap is not None:
+        try:
+            data = read_regular(options.verificar_bootstrap, 65_536)
+            if hashlib.sha256(data).hexdigest() != BOOTSTRAP_SHA256:
+                raise ValueError("El instalador no coincide con la copia oficial esperada.")
+        except (OSError, ValueError) as error:
+            parser.exit(1, f"No se ejecutó el instalador: {error}\n")
+        return 0
     if options.abrir and os.environ.get("TERM_PROGRAM") != "a-Shell":
         parser.exit(1, "Este modo solo abre siboot dentro de a-Shell mini.\n")
     if os.environ.get("SIBOOT_HOME"):
