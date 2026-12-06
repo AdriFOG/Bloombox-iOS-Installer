@@ -1,0 +1,30 @@
+{
+  "name": "BloomInstall",
+  "subtitle": "Fuente oficial de BloomBox",
+  "description": "Funciona con siboot de FrizzleM. BloomInstall no distribuye siboot ni solicita credenciales.",
+  "website": "https://github.com/FrizzleM/siboot",
+  "iconURL": "https://adrifog.github.io/Bloombox-iOS-Installer/assets/bloombox.svg",
+  "tintColor": "#8751DC",
+  "apps": [
+    {
+      "name": "BloomBox",
+      "bundleIdentifier": "com.kdt.livecontainer",
+      "developerName": "AdriFOG",
+      "subtitle": "Versión estable oficial",
+      "localizedDescription": "BloomBox para iOS. La IPA oficial se distribuye sin firmar; siboot gestiona la instalación después de que la confirmes.",
+      "iconURL": "https://adrifog.github.io/Bloombox-iOS-Installer/assets/bloombox.svg",
+      "tintColor": "#8751DC",
+      "versions": [
+        {
+          "version": "4.2.0",
+          "date": "2026-12-05T04:59:40Z",
+          "size": 70602261,
+          "minOSVersion": "15.0",
+          "sha256": "4b00a5dae2eeb10c842b74bb925ae779f375b697b48ee55f60fb304c9b1ddfab",
+          "downloadURL": "https://github.com/AdriFOG/Bloombox-iOS/releases/download/v4.2.0/BloomBox-SideStore-unsigned.ipa",
+          "localizedDescription": "Release estable de BloomBox 4.2.0."
+        }
+      ]
+    }
+  ]
+}
