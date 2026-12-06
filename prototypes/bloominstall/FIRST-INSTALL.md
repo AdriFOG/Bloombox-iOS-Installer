@@ -13,7 +13,9 @@ El prototipo `source.json` no es el instalador. El objetivo es comenzar en Safar
 
 ## Motor
 
-La interfaz y los archivos de BloomInstall son independientes del motor. Usar únicamente un método de instalación autorizado y una dependencia con permiso explícito para su uso y redistribución, si se empaqueta. La [nota MIT](https://github.com/FrizzleM/siboot/blob/main/ashell/THIRD_PARTY_NOTICES.md) identifica componentes de BariStore; no cubre por sí sola todo siboot. Si colabora FrizzleM, conservar los avisos originales y el crédito visible «Funciona con siboot de FrizzleM». No incorporar una copia de siboot ni un flujo de firma hasta resolver alcance, autorización y licencia.
+La implementación nueva es original, sin código ni dependencia de siboot. Siboot de FrizzleM queda como referencia conceptual, no como motor de esta versión. La página del prototipo anterior conserva su crédito porque sí abre el siboot original.
+
+`bloominstall.py` ya comprueba la IPA estable oficial, por archivo local o por descarga opcional. No firma ni instala. La release disponible es una IPA sin firmar. Para instalar desde cero falta una build y un canal autorizados por iOS; no se intenta eludir esa exigencia. TestFlight es un candidato para una edición compatible, no un canal confirmado para la IPA actual.
 
 ## Criterio para publicarlo
 
