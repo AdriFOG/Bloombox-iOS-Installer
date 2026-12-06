@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Prueba de a-Shell mini</title>
+<style>
+:root{font:17px system-ui,sans-serif;color:#182032;background:#fff}
+main{max-width:29rem;margin:10vh auto;padding:0 1.2rem}
+h1{font-size:1.6rem} p{line-height:1.45}
+a,button{display:block;box-sizing:border-box;width:100%;padding:.85rem;margin:.65rem 0;border:1px solid #202b42;border-radius:.65rem;background:white;color:#202b42;font:inherit;text-align:center;text-decoration:none}
+a:first-of-type{background:#202b42;color:white} :focus-visible{outline:3px solid #7563ed;outline-offset:3px}
+output{display:block;min-height:2.5em;font-size:.9rem}
+</style>
+<main>
+<h1>Prueba de a-Shell mini</h1>
+<p>Prueba un botón a la vez. Si iOS pregunta, toca «Abrir». Después vuelve a esta página. Ningún botón instala apps.</p>
+<a href="ashellmini://siboot">1. Abrir siboot (enlace directo)</a>
+<button id="js" type="button">2. Abrir siboot (botón JavaScript)</button>
+<a href="ashellmini://echo%20BloomBox">3. Mostrar «BloomBox» en la terminal</a>
+<label for="fallback">Como respaldo, copia este comando y pégalo en a-Shell mini:</label>
+<input id="fallback" value="siboot" readonly>
+<button id="copy" type="button">4. Copiar siboot</button>
+<output id="status" aria-live="polite"></output>
+<p>1 y 2 requieren tener siboot configurado. Si estás dentro de Facebook y no abre, repite la prueba en Safari.</p>
+</main>
+<script>
+'use strict';
+const statusText = document.getElementById('status');
+const manual = document.getElementById('fallback');
+document.getElementById('js').addEventListener('click', () => {
+  statusText.textContent = 'Se solicitó abrir a-Shell mini. Confirma en la otra app si apareció siboot.';
+  window.location.assign('ashellmini://siboot');
+});
+document.getElementById('copy').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText('siboot');
+    statusText.textContent = 'Copiado. Pégalo en a-Shell mini.';
+  } catch {
+    manual.focus();
+    manual.select();
+    statusText.textContent = 'No se pudo copiar automáticamente. Copia el comando seleccionado.';
+  }
+});
+</script>
+</html>
