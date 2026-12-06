@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>BloomInstall · Prueba de BloomBox</title>
+<style>
+:root{color-scheme:light dark;font:17px system-ui,sans-serif;background:#151022;color:#f7f1ff}*{box-sizing:border-box}main{max-width:31rem;margin:8vh auto;padding:0 1rem 2rem}section{background:#251b35;border:1px solid #54426b;border-radius:1.25rem;padding:1.25rem}h1{font-size:2rem;letter-spacing:-.045em;margin:.35rem 0}.tag,p,li,footer{line-height:1.5}.tag,footer{color:#dfcdee}.tag{font-size:.85rem}ol{padding-inline-start:1.25rem}li{margin:.5rem 0}a{color:#dac1ff}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #e7cbff;outline-offset:3px}.action{background:#d9bbff;color:#281141;text-decoration:none}.action,button,input{display:block;width:100%;min-height:46px;border-radius:.7rem;margin:.5rem 0;font:inherit;padding:.6rem;border:1px solid #76648b}.action,button{text-align:center;font-weight:650}button,input{background:#21172f;color:#fff}label{display:block;margin-top:.7rem}output{font-size:.9rem;display:block;min-height:1.5em}footer{margin:1rem .25rem}
+</style>
+</head>
+<body><main>
+<section>
+<div class="tag">VISTA DE PRUEBA · iOS 27+</div>
+<h1>BloomInstall</h1>
+<p><strong>Funciona con <a href="https://github.com/FrizzleM/siboot">siboot de FrizzleM</a>.</strong></p>
+<p>La fuente de BloomBox contiene una sola app: <strong>BloomBox 4.2.0</strong>. Añádela una vez; no reemplaza el catálogo general de siboot.</p>
+<label for="source">Enlace de la fuente</label>
+<input id="source" type="url" value="https://raw.githubusercontent.com/AdriFOG/Bloombox-iOS-Installer/1b574549cbd354fa9cbdd94802b46c6d0adf4ee5/prototypes/bloominstall/source.json" readonly spellcheck="false" autocomplete="off">
+<button id="copy" type="button" hidden>Copiar fuente de BloomBox</button>
+<output id="status" aria-live="polite"></output>
+<a class="action" href="ashellmini://siboot">Abrir siboot en a‑Shell mini</a>
+<ol>
+<li>Copia el enlace y abre siboot.</li>
+<li>En <strong>Tools → Sources</strong>, agrega la fuente con ese enlace.</li>
+<li>Abre <strong>BloomBox</strong> en el catálogo de fuentes. Instala solo si tú lo confirmas.</li>
+</ol>
+<p>Si el botón no abre el catálogo, escribe <code>siboot</code> en a‑Shell mini. Si todavía no está configurado, sigue la <a href="https://adrifog.github.io/Bloombox-iOS-Installer/">guía de instalación de BloomBox</a>.</p>
+</section>
+<footer>BloomInstall proporciona la página y el catálogo de BloomBox. No incluye ni modifica siboot. El emparejamiento, la firma y las confirmaciones se hacen en el iPhone. Esta página no pide credenciales.</footer>
+</main>
+<script>
+'use strict';
+const button = document.getElementById('copy');
+const source = document.getElementById('source');
+const status = document.getElementById('status');
+button.hidden = false;
+button.addEventListener('click', async () => {
+ try {
+  await navigator.clipboard.writeText(source.value);
+  status.textContent = 'Fuente copiada. Pégala en Tools → Sources.';
+ } catch {
+  source.focus();
+  source.select();
+  status.textContent = 'Copia manualmente el enlace seleccionado.';
+ }
+});
+</script>
+</body></html>
