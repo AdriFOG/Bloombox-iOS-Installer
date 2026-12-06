@@ -2,12 +2,14 @@
 """Agrega la fuente oficial a siboot 2.1.0; no modifica el programa."""
 import argparse
 import hashlib
+import importlib
 import json
 import os
 from pathlib import Path
 import runpy
 import sys
 from tempfile import mkstemp
+from urllib.parse import urlsplit, urlunsplit
 from zipfile import ZipFile
 
 ZIP_SHA256 = "6f696923727d3318984f2ee0fa9cc7e740f0f5f236e7f9ae34a75fd1739b7abe"
@@ -98,11 +100,59 @@ def add_source(base, dry_run=False):
     return True, backup
 
 
+def detail_url(url):
+    """Change navigation only, preserving siboot's original address and session."""
+    parts = urlsplit(url)
+    if (parts.scheme == "http" and parts.hostname == "127.0.0.1"
+            and parts.username is None and parts.password is None
+            and parts.path.endswith("/") and not parts.query and not parts.fragment):
+        return urlunsplit(parts._replace(fragment="tools/sources/com.kdt.livecontainer"))
+    return url
+
+
+def open_detail(base):
+    # check_siboot already validated the hash. Do not modify or repackage it.
+    archive = base / "app" / ("siboot-" + ZIP_SHA256[:16] + ".zip")
+    previous_path = sys.path[:]
+    previous_modules = {name: sys.modules.pop(name) for name in list(sys.modules)
+                        if name == "siboot" or name.startswith("siboot.")}
+    sys.path.insert(0, str(archive))
+    module = None
+    original = None
+    try:
+        module = importlib.import_module("siboot.main")
+        original = module.show_page
+        used = False
+
+        def show_first_page(url):
+            nonlocal used
+            target = detail_url(url) if not used else url
+            if target != url:
+                used = True
+            return original(target)
+
+        module.show_page = show_first_page
+        result = module.main([])
+        if result == getattr(module, "UPDATED", -999):
+            print("siboot se actualizó. Ábrelo normalmente con siboot.")
+            return 0
+        return result
+    finally:
+        if module is not None and original is not None:
+            module.show_page = original
+        sys.path[:] = previous_path
+        for name in list(sys.modules):
+            if name == "siboot" or name.startswith("siboot."):
+                del sys.modules[name]
+        sys.modules.update(previous_modules)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--simular", action="store_true", help="revisa sin escribir ni abrir siboot")
     mode.add_argument("--abrir", action="store_true", help="agrega la fuente y abre el siboot original")
+    mode.add_argument("--ficha", action="store_true", help="abre la ficha de BloomBox sin instalar")
     mode.add_argument("--verificar-bootstrap", type=Path, metavar="ARCHIVO",
                       help="comprueba el instalador oficial de siboot sin ejecutarlo")
     options = parser.parse_args()
@@ -114,7 +164,7 @@ def main():
         except (OSError, ValueError) as error:
             parser.exit(1, f"No se ejecutó el instalador: {error}\n")
         return 0
-    if options.abrir and os.environ.get("TERM_PROGRAM") != "a-Shell":
+    if (options.abrir or options.ficha) and os.environ.get("TERM_PROGRAM") != "a-Shell":
         parser.exit(1, "Este modo solo abre siboot dentro de a-Shell mini.\n")
     if os.environ.get("SIBOOT_HOME"):
         parser.exit(1, "La prueba no admite una ubicación personalizada de siboot.\n")
@@ -132,6 +182,12 @@ def main():
         print("Agregué la fuente de BloomBox.", flush=True)
         if backup is not None:
             print("Respaldo:", backup.name, flush=True)
+    if options.ficha:
+        print("Abriendo la ficha de BloomBox en siboot. No se instalará nada.", flush=True)
+        try:
+            return open_detail(base)
+        except (ImportError, OSError) as error:
+            parser.exit(1, f"No abrió la ficha. Usa siboot para volver al menú normal: {error}\n")
     if options.abrir:
         sys.argv = [str(launcher)]
         runpy.run_path(str(launcher), run_name="__main__")
