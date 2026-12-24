@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wviWOO1Dat16Pf6xssva1D3Fbo/4ydMS8N6Opnrx/Jg=' 'sha256-nPXEnElBO8EeUpTi675fAAeENhtQ7LPYNuA9k1XQpMk='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" id="appTitle" content="BloomBox">
+<title>BloomBox</title>
+<script>"use strict";
+const page = "https://adrifog.github.io/Bloombox-iOS-Installer/shortcut/index.html";
+const initial = location.href;
+const standalone = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
+
+function decode(value) {
+  if (!/^[A-Za-z0-9_-]+$/.test(value)) throw Error();
+  const binary = atob(value.replace(/-/g,"+").replace(/_/g,"/"));
+  if (btoa(binary).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"") !== value) throw Error();
+  return Uint8Array.from(binary, c => c.charCodeAt(0));
+}
+
+// Keep only the critical chunks of a small, non-interlaced RGB(A) thumbnail.
+function thumbnail(encoded) {
+  if (!encoded) return "";
+  const bytes = decode(encoded);
+  const view = new DataView(bytes.buffer);
+  if (bytes.length > 5600 || view.getUint32(0)!==0x89504e47 || view.getUint32(4)!==0x0d0a1a0a) throw Error();
+  const clean = Array.from(bytes.slice(0,8));
+  const pixels = [];
+  for (let i=8; i<bytes.length;) {
+    const n = view.getUint32(i), end = i+8+n;
+    if (end+4>bytes.length) throw Error();
+    const type = String.fromCharCode(...bytes.slice(i+4,i+8));
+    let crc = -1;
+    for (let j=i+4; j<end; j++) {
+      crc ^= bytes[j];
+      for (let b=0; b<8; b++) crc = (crc>>>1) ^ ((crc&1) ? 0xedb88320 : 0);
+    }
+    if ((~crc>>>0)!==view.getUint32(end)) throw Error();
+    if (i===8) {
+      const side = view.getUint32(16);
+      if (type!=="IHDR" || n!==13 || ![32,48,64,96].includes(side) || side!==view.getUint32(20) ||
+          bytes[24]!==8 || ![2,6].includes(bytes[25]) || bytes[26] || bytes[27] || bytes[28]) throw Error();
+    } else if (type==="IDAT") {
+      pixels.push(...bytes.slice(i+8,end));
+    } else if (type==="IEND") {
+      if (pixels.length<8 || n!==0 || end+4!==bytes.length ||
+          (pixels[0]&15)!==8 || pixels[0]>120 || (pixels[1]&32) ||
+          (pixels[0]*256+pixels[1])%31!==0) throw Error();
+      clean.push(...bytes.slice(i));
+      return "data:image/png;base64," + btoa(String.fromCharCode(...clean));
+    } else if (!/^(iDOT|sRGB|pHYs|gAMA|cHRM|iCCP|eXIf|tEXt|iTXt|zTXt|bKGD|sBIT|tIME|cICP|mDCv|cLLi)$/.test(type)) {
+      throw Error();
+    }
+    if (type==="IHDR" || type==="IDAT") clean.push(...bytes.slice(i,end+4));
+    i=end+4;
+  }
+  throw Error();
+}
+
+function parseShortcut(href) {
+  if (href.length>8000 || !href.startsWith(page+"#")) return null;
+  const fields=href.slice(page.length+1).split(".");
+  if (fields.length!==6) return null;
+  const [version,scheme,id,language,name,icon]=fields;
+  if (version!=="1" || !["bloombox","livecontainer"].includes(scheme) ||
+      !/^[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}$/.test(id) ||
+      !["en","es","pt-BR"].includes(language) || name.length>128) return null;
+  try {
+    const label = new TextDecoder("utf-8",{fatal:true,ignoreBOM:true}).decode(decode(name));
+    if (!/^[\p{L}\p{M}\p{N} _+&'()!-]+$/u.test(label) || !/\p{L}/u.test(label) ||
+        label!==label.trim() || /[0-9]{7}/.test(label)) return null;
+    return {target:scheme+"://bb-guest/"+id,language,label,png:thumbnail(icon)};
+  } catch { return null; }
+}
+let shortcut = parseShortcut(initial);
+const language = shortcut?.language || (/^pt/i.test(navigator.language)?"pt-BR":/^es/i.test(navigator.language)?"es":"en");
+document.documentElement.lang = language;
+const tr = (es,en,pt) => language==="pt-BR"?pt:language==="en"?en:es;
+function setIdentity(name,png) {
+  document.title=name;
+  document.getElementById("appTitle").content=name;
+  if (!png) {
+    const canvas=document.createElement("canvas");
+    canvas.width=canvas.height=180;
+    const ctx=canvas.getContext("2d");
+    ctx.fillStyle="#6234a7";ctx.fillRect(0,0,180,180);
+    ctx.fillStyle="#fff";ctx.font="bold 105px system-ui";ctx.textAlign="center";
+    ctx.fillText("B",90,128);
+    png=canvas.toDataURL("image/png");
+  }
+  for (const rel of ["apple-touch-icon","icon"]) {
+    const link=document.createElement("link");
+    link.rel=rel;link.type="image/png";link.href=png;
+    document.head.appendChild(link);
+  }
+  return png;
+}
+let iconURL=setIdentity(shortcut?.label || "BloomBox",shortcut?.png);
+</script>
+<style>
+:root{font:16px system-ui,-apple-system,sans-serif;color:#f9f7ff;background:#100d22;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;background:radial-gradient(ellipse at 12% 0%,#6245ba60,transparent 38%),radial-gradient(ellipse at 90% 28%,#a64f9460,transparent 45%),linear-gradient(160deg,#1a1436,#0d0b17 75%);}
+main{max-width:460px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 22px calc(24px + env(safe-area-inset-bottom));}
+.brand{display:flex;align-items:center;gap:9px;color:#eee6ff;font-size:14px;font-weight:650}
+.brand img{width:28px;height:28px;border-radius:8px}
+.hero{text-align:center;padding:22px 0 18px}
+.app-icon{width:90px;height:90px;display:grid;place-items:center;margin:0 auto 12px;border-radius:25px;background:linear-gradient(150deg,#252632,#0c0c0f);box-shadow:0 14px 30px #0006, inset 0 0 1px 1px #ffffff35;font-size:44px;font-weight:750;}
+.hero h1{font-size:28px;margin:0;font-weight:750;letter-spacing:-.5px}.hero p{color:#d4c9eb;margin:7px 0 12px;font-size:15px}
+.ready{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:#a9f5d0;background:#8effbc18;padding:6px 12px;border-radius:99px;border:1px solid #8effbc26;font-weight:650}
+.ready i{width:7px;height:7px;border-radius:50%;background:#71edac;box-shadow:0 0 10px #71edac88}
+.card{padding:17px;background:linear-gradient(140deg,#ffffff16,#ffffff09);border:1px solid #ffffff20;border-radius:25px;box-shadow:0 18px 40px #05021050}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.card-head h2{font-size:18px;letter-spacing:-.25px;margin:0}.count{font-size:12px;font-weight:700;letter-spacing:.4px;color:#c5a8ff}
+.track{height:4px;border-radius:10px;background:#ffffff15;overflow:hidden;margin-bottom:16px}
+.track span{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,#8d80ff,#e9a3fa);width:100%;transform-origin:left;transform:scaleX(.25);transition:transform .35s ease}
+.demo{height:178px;position:relative;overflow:hidden;border-radius:18px;background:#141124;border:1px solid #ffffff13}
+.panel{height:100%;padding:14px;animation:enter .35s ease-out;}
+.panel[hidden]{display:none}
+.mock-title{font-size:11px;letter-spacing:.6px;font-weight:700;color:#b9acd7;text-align:center;margin:0 0 8px}
+.mock-card{width:65%;margin:12px auto 0;background:#ffffff09;border:1px solid #ffffff16;border-radius:12px;text-align:center;padding:11px 5px;font-size:13px;color:#d7caef;}
+.mock-toolbar{display:flex;align-items:center;gap:11px;justify-content:flex-end;position:absolute;left:10px;right:13px;bottom:13px}
+.mock-tool{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#3b3654;color:#fff;position:relative;font-size:23px}
+.mock-tool svg{width:23px;height:23px}
+.focus{outline:2px solid #d2adff;box-shadow:0 0 0 5px #cb8cff37;animation:focus 1.25s ease-out 2;}
+.mock-sheet{background:#322c43;border-radius:16px;padding:11px;display:grid;gap:7px}
+.mock-row{padding:9px 11px;border-radius:10px;background:#ffffff0e;font-size:13px;color:#eee5ff;display:flex;justify-content:space-between;align-items:center}
+.mock-sheet .focus{background:#634887}
+.mock-nav{display:flex;align-items:center;justify-content:space-between;font-size:14px;margin:7px 0 12px;color:#cac1da}
+.mock-add{border-radius:20px;background:#2879e5;color:white;padding:8px 15px;font-size:14px;font-weight:650}
+.mock-app{display:flex;gap:10px;align-items:center;padding:9px;background:#ffffff08;border-radius:13px;font-size:14px}
+.mock-app i{width:36px;height:36px;border-radius:10px;background:linear-gradient(150deg,#252632,#0c0c0f);font-size:22px;display:grid;place-items:center;font-style:normal}
+.mock-toggle{margin:9px 0 0;display:flex;align-items:center;justify-content:space-between;color:#d5c8eb;font-size:12px}
+.mock-toggle b{display:block;width:31px;height:18px;border-radius:99px;background:#50be78;position:relative}
+.mock-toggle b:after{content:"";position:absolute;right:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff}
+.step-head{font-size:18px;margin:14px 0 4px;letter-spacing:-.2px}
+.step-detail{font-size:14px;color:#d4c9eb;line-height:1.45;min-height:42px;margin:0}
+.step-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
+button{font:inherit;border:0;min-width:44px;min-height:44px;border-radius:14px;background:#ffffff10;color:#f1e9ff;cursor:pointer;}
+button:focus-visible{outline:2px solid #eab8ff;outline-offset:3px}
+button[disabled]{opacity:.4;cursor:default}
+.dots{display:flex;gap:8px}
+.dots button{width:44px;height:44px;background:transparent;display:grid;place-items:center}
+.dots button span{width:8px;height:8px;border-radius:99px;background:#ffffff38}
+.dots button[aria-current="step"] span{width:20px;background:#cba4ff}
+.bottom-note{margin:14px 0 0;color:#b8abd2;text-align:center;font-size:12px;line-height:1.45}
+@keyframes focus{0%,100%{box-shadow:0 0 0 4px #cb8cff25}50%{box-shadow:0 0 0 10px #cb8cff0f}}
+@keyframes enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.panel,.focus{animation:none}.track span{transition:none}}
+@media(max-height:720px){.hero{padding:12px 0 12px}.app-icon{width:70px;height:70px;font-size:36px}.demo{height:160px}.card{padding:14px}}
+
+/* iOS 27 visual study, rendered inside a clearly labelled tutorial. */
+.demo{height:236px;background:#100e19;border:1px solid #ffffff21}
+.demo .panel{padding:0;position:relative;background:#0e0d17}
+.ios-safari{height:100%;border-radius:17px;overflow:hidden;background:#120f20;position:relative;}
+.ios-header{height:37px;display:flex;align-items:center;justify-content:space-between;padding:4px 8px;background:#1a1728;border-bottom:1px solid #ffffff13;}
+.ios-header .mock-tool{width:28px;height:28px;font-size:19px;background:#383347;border:1px solid #ffffff11}
+.ios-header strong{font-size:10px;letter-spacing:-.1px;font-weight:500;color:white}
+.ios-header svg{width:15px!important;height:15px!important}
+.ios-content{height:115px;display:grid;place-items:center;padding:14px}
+.ios-preview{background:#211a32;border:1px solid #ffffff18;border-radius:14px;width:78%;padding:10px 11px;display:flex;align-items:center;gap:9px;font-size:11px;line-height:1.4}
+.ios-preview .mini-app,.ios-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#181a20;color:#fff;font-size:20px;flex:none}
+.ios-preview strong{display:block;font-size:13px}.ios-preview small{color:#c7bfd7;font-size:10px}
+.ios-bottom{position:absolute;left:8px;right:8px;bottom:9px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ios-circle,.ios-capsule{height:35px;background:linear-gradient(145deg,#5a526b88,#302c41a8);border:1px solid #ffffff28;border-radius:99px;box-shadow:0 5px 12px #0005,inset 0 1px 0 #ffffff16;display:flex;align-items:center;justify-content:center;}
+.ios-circle{width:35px;font-size:23px;color:#ffffff6e;flex:none}
+.ios-capsule{padding:0 7px;gap:6px}
+.ios-capsule svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;}
+.ios-button{width:32px;height:32px;border-radius:50%;display:grid;place-items:center}
+.ios-focus{position:relative;outline:2px solid #d2adff;box-shadow:0 0 0 4px #cb8cff37}
+.cue{pointer-events:none;position:absolute;z-index:1;left:50%;top:50%;width:36px;height:36px;transform:translate(-50%,-50%) rotate(var(--angle,0deg));border-radius:50%;box-shadow:0 0 0 2px #e5cfff,0 0 0 5px #a655ff66}
+.cue::before{content:"";position:absolute;inset:0;border:3px solid #bd83ff;border-radius:50%;opacity:0;animation:ripple 1.18s .28s ease-out 2}
+.cue .pointer{position:absolute;width:24px;height:30px;bottom:calc(100% + 4px);left:calc(50% - 12px);animation:point 1.18s .28s ease-in-out 2}
+.cue .pointer svg{display:block;width:100%;height:100%;fill:#9b50ff;stroke:#fff;stroke-width:1.6;stroke-linejoin:round}
+.share-actions .cue{--angle:-44deg}
+.share-target .cue{left:calc(100% - 26px);width:20px;height:20px;--angle:-90deg;background:#ba85ff}
+.ios-real-add .cue{--angle:180deg;width:calc(100% + 4px);height:calc(100% + 4px)}
+@keyframes ripple{from{opacity:.95;transform:scale(.85)}to{opacity:0;transform:scale(1.28)}}
+@keyframes point{0%,100%{transform:translateY(-7px)}40%,60%{transform:translateY(2px)}}
+.ios-handle{width:31px;height:3px;border-radius:10px;background:#86868b;margin:7px auto 8px;}
+.ios-share-bg{background:linear-gradient(#0c0b13,#15131e);height:100%;padding-top:12px}
+.ios-share{background:#252528;border:1px solid #ffffff18;border-radius:15px 15px 0 0;height:100%;padding:0 9px;}
+.ios-site{display:flex;gap:8px;align-items:center;border-bottom:1px solid #ffffff17;padding:0 4px 7px;}
+.ios-site .ios-icon{width:26px;height:26px;font-size:15px;border-radius:7px}
+.ios-site strong{font-size:11px;display:block;color:#fff}
+.ios-site small{font-size:9px;color:#9b9ba0;display:block}
+.ios-share-strip{display:flex;gap:12px;justify-content:center;padding:8px 0 7px;border-bottom:1px solid #ffffff16}
+.ios-short-action{display:grid;justify-items:center;gap:3px;font-size:8px;color:#ddd}
+.ios-short-action i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#45454b;color:white;font-style:normal;font-size:15px}
+.ios-short-action svg{width:15px;height:15px}
+.ios-actions{margin-top:7px;border-radius:10px;background:#343438;padding:2px 7px}
+.ios-action{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:white;padding:7px 3px;min-height:28px}
+.ios-action+.ios-action{border-top:1px solid #ffffff1b}
+.ios-action.highlight{border-radius:5px;outline:2px solid #b98cff;background:#484053;animation:focus 1.25s ease-out 2}
+.ios-addscreen{height:100%;background:#1c1c1e;border-radius:15px;overflow:hidden;}
+.ios-add-head{height:54px;padding:5px 9px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #3a3a3c;color:white;gap:4px}
+.ios-add-head .close{width:29px;height:29px;display:grid;place-items:center;border-radius:50%;background:#333337;border:1px solid #48484c;font-size:21px}
+.ios-add-head b{font-size:12px;text-align:center;line-height:1.2}
+.ios-real-add{background:#0a84ff;color:white;border-radius:19px;padding:7px 13px;font-weight:700;font-size:12px}
+.ios-edit{display:flex;align-items:center;gap:10px;padding:15px 10px;background:#2c2c2e;border-bottom:1px solid #49494c;}
+.ios-edit .ios-icon{width:43px;height:43px;border-radius:10px}
+.ios-info{min-width:0;flex:1}.ios-info strong{color:white;font-size:14px;display:block;font-weight:500;padding-bottom:5px;border-bottom:1px solid #48484a}
+.ios-info small{color:#a3a3aa;display:block;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-top:5px}
+.ios-toggle-row{margin:22px 0 0;background:#2c2c2e;display:flex;align-items:center;justify-content:space-between;padding:9px 10px;font-size:13px;color:#fff;border-block:1px solid #414145;}
+.ios-switch{height:21px;width:39px;border-radius:20px;background:#65cd67;position:relative}.ios-switch:after{content:"";position:absolute;top:2px;right:2px;width:17px;height:17px;background:#fff;border-radius:50%}
+.ios-caption{margin:7px 11px;color:#99999d;font-size:10px;line-height:1.3}
+@media(max-height:720px){.demo{height:220px}.ios-content{height:105px}}
+@media(prefers-reduced-motion:reduce){.ios-focus,.ios-action.highlight{animation:none}}
+
+/* Share sheet sequence based on iOS 27, fictional contacts for privacy. */
+.demo{height:282px}
+.demo:has([data-panel="1"]:not([hidden])),.demo:has([data-panel="2"]:not([hidden])){height:410px}
+.share-under{background:linear-gradient(145deg,#30235b,#26152f);text-align:center}
+.under-brand{display:flex;gap:7px;align-items:center;font-size:10px;padding:10px;text-align:left;font-weight:650}
+.under-brand img{width:22px;height:22px;border-radius:6px}
+.under-icon{margin:1px auto 3px;width:45px;height:45px;border-radius:13px;display:grid;place-items:center;background:#17171b;box-shadow:inset 0 0 0 1px #ffffff2a;font-size:25px}
+.under-name{font-size:18px}
+.share-real{color:#fff;font-size:10px;position:absolute;overflow:hidden}
+.share-real.collapsed{bottom:7px;left:7px;right:7px;background:linear-gradient(140deg,#8178986b,#69686ba0);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid #ffffff25;border-radius:21px;padding:12px 14px 7px}
+.share-real.expanded{inset:0;border-radius:18px;background:#1c1c1e;padding:10px 12px}
+.share-site{display:flex;align-items:flex-start;gap:10px;padding:0 0 9px;border-bottom:1px solid #ffffff16}
+.share-site strong{display:block;font-size:12px;line-height:1.4}
+.share-site small{display:block;font-size:11px;color:#bbb9c2}
+.share-webicon{display:grid;place-items:center;width:46px;height:46px;border-radius:11px;background:white;color:#838389;flex:none}
+.share-webicon svg{width:25px;height:25px}
+.share-options{display:inline-block;padding:5px 10px;border-radius:99px;background:#ffffff1c;border:1px solid #ffffff18;margin-top:6px;font-size:11px}
+.share-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:9px 0;border-bottom:1px solid #ffffff1a}
+.share-strip>div{min-width:0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:5px;line-height:1.2;font-size:9px}
+.share-strip i{width:43px;height:43px;flex:none;font-style:normal;display:grid;place-items:center}
+.share-strip svg,.share-webicon svg,.share-list svg{stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.share-strip svg{width:25px;height:25px}
+.person{font-size:18px;font-weight:650;border-radius:50%;background:#605bb1}
+.person.p2{background:#b36d91}.person.p3{background:#bc9064}.person.p4{background:#5b9e98}
+.app-square{border-radius:12px;box-shadow:inset 0 1px 1px #fff4}
+.app-square.airdrop{background:linear-gradient(#24b8ff,#0073ed)}.app-square.messages{background:linear-gradient(#64f16a,#08cf32)}.app-square.mail{background:linear-gradient(#21c3fc,#0079eb)}.app-square.bloom{background:linear-gradient(#bf68fb,#6e15ec)}
+.app-square img{width:100%;height:100%;border-radius:12px}
+.share-actions{border-bottom:0;padding-bottom:7px}
+.share-actions i{border-radius:50%;background:#ffffff24}
+.share-list{border-radius:15px;background:#48484a;padding:0 8px;margin-top:6px}
+.share-list>div{display:flex;align-items:center;gap:9px;font-size:12px;height:34px;padding:3px 5px}
+.share-list>div+div{border-top:1px solid #ffffff15}
+.share-list svg{width:18px;height:18px;flex:none}
+.share-target{border-radius:8px;background:#ffffff0b}
+@media(max-width:350px){.share-real.collapsed{padding:9px 9px 6px}.share-real.expanded{padding:9px}.share-strip i{width:36px;height:36px}.share-strip>div{font-size:8px}.share-site strong{font-size:11px}}
+
+/* Compact, stable one-screen guide. Reserve room for Safari's floating toolbar. */
+main{width:100%;height:min(586px,calc(100svh - 64px));min-height:370px;padding:10px 14px 8px;display:flex;flex-direction:column;gap:8px}
+.brand{flex:none;font-size:13px;line-height:1.2}.brand img{width:24px;height:24px;border-radius:7px}
+.hero{flex:none;display:flex;align-items:center;justify-content:center;gap:11px;text-align:left;padding:4px 0}
+.app-icon{width:54px;height:54px;margin:0;border-radius:15px;font-size:28px;flex:none}
+.hero h1{font-size:23px;line-height:1.15;margin:0 0 4px}
+.ready{font-size:10px;padding:4px 8px;gap:5px}.ready i{width:6px;height:6px}
+.card{display:flex;flex-direction:column;flex:1;min-height:0;padding:11px;gap:6px;border-radius:22px}
+.card-head{margin:0;flex:none;gap:5px}.card-head h2{font-size:16px}.count{font-size:11px;white-space:nowrap}
+.track{margin:0;height:3px;flex:none}
+.demo,.demo:has([data-panel="1"]:not([hidden])),.demo:has([data-panel="2"]:not([hidden])){height:auto;flex:1;min-height:0;position:relative}
+.demo .panel{height:100%;animation:fade-in .24s ease-out}
+.demo .panel[data-panel="1"],.demo .panel[data-panel="2"]{position:absolute;top:50%;left:50%;width:320px;height:340px;transform:translate(-50%,-50%) scale(var(--share-fit, .8));transform-origin:center;border-radius:17px}
+.share-real.collapsed{padding:8px 12px 6px}.share-real.expanded{padding:8px 12px}
+.share-site{gap:8px;padding-bottom:6px}.share-webicon{width:39px;height:39px}
+.share-options{padding:4px 9px;font-size:10px;margin-top:4px}
+.share-strip{padding:6px 0;gap:4px}.share-strip i{width:35px;height:35px}.share-strip>div{gap:3px;font-size:9px}.share-strip svg{width:21px;height:21px}
+.share-actions{padding-bottom:4px}.share-list{margin-top:5px}.share-list>div{height:31px}
+.ios-content{height:calc(100% - 91px);padding:7px}.ios-preview{padding:8px}
+.ios-add-head{height:44px}.ios-edit{padding:10px}.ios-toggle-row{margin-top:13px}.ios-caption{margin-top:6px}
+.step-head{margin:0;font-size:15px;line-height:1.2;flex:none}
+.step-detail{font-size:12.5px;line-height:1.3;min-height:34px;margin:0;flex:none}
+.step-controls{margin:0;gap:3px;flex:none}.step-controls>button{height:44px}
+.dots{gap:0}.dots button{width:44px;height:44px;min-width:44px}
+.bottom-note{flex:none;margin:0;font-size:10px;line-height:1.2}
+@keyframes fade-in{from{opacity:0}to{opacity:1}}
+@media(max-height:640px){main{padding:7px 10px 5px;gap:5px}.hero{padding:0}.app-icon{width:45px;height:45px;font-size:24px}.hero h1{font-size:20px}.card{padding:8px;gap:5px}.step-detail{font-size:12px;min-height:32px}.brand img{width:20px;height:20px}}
+@media(max-width:340px){.card{padding:9px}.step-detail{font-size:12px}}
+.paused .demo .panel,.paused .cue::before,.paused .pointer{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.demo .panel,.cue::before,.cue .pointer{animation:none}}
+[hidden]{display:none!important}
+.hero-copy,.share-site>div,.ios-preview>div{min-width:0}
+.hero h1,.under-name,.ios-info strong,.share-site strong,.ios-preview strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.app-icon img,.mini-app img,.ios-icon img,.under-icon img{width:100%;height:100%;object-fit:cover;border-radius:inherit;min-width:0;min-height:0}
+.app-icon,.mini-app,.ios-icon,.under-icon{grid-template-columns:100%;grid-template-rows:100%}
+#open{background:#dbc5ff;color:#211334;font-weight:700;margin:12px 0}
+main{padding-top:max(10px,env(safe-area-inset-top))}
+@media(display-mode:standalone){main{justify-content:center}}
+</style></head>
+<body><main>
+<div class="brand"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221024%22%20height%3D%221024%22%20viewBox%3D%22175%20162%20888%20888%22%3E%0A%3Ctitle%3EBloomBox%20mascot%20%E2%80%94%20default%20appearance%3C%2Ftitle%3E%0A%3Cdesc%3EDocumentation%20preview%20composed%20from%20the%20official%20AppIcon.icon%20vector%20layers.%3C%2Fdesc%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22background%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23c67bf6%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23520be9%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%3Crect%20x%3D%22175%22%20y%3D%22162%22%20width%3D%22888%22%20height%3D%22888%22%20rx%3D%22175%22%20fill%3D%22url(%23background)%22%2F%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22bloom0%22%20x1%3D%220.1%22%20y1%3D%220%22%20x2%3D%220.8%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23c6f645%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23429f20%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20fill%3D%22url(%23bloom0)%22%20d%3D%22M609%20485%20C544%20508%20483%20511%20449%20452%20C429%20415%20431%20370%20444%20342%20Q448%20335%20459%20336%20C534%20330%20597%20382%20607%20443%20Q612%20465%20609%20485Z%22%2F%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22bloom1%22%20x1%3D%220.18%22%20y1%3D%220%22%20x2%3D%220.95%22%20y2%3D%220.95%22%3E%3Cstop%20stop-color%3D%22%23b9f34e%22%2F%3E%3Cstop%20offset%3D%220.6%22%20stop-color%3D%22%2377bf31%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2351a154%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20fill%3D%22url(%23bloom1)%22%20d%3D%22M590%20464%20C706%20460%20808%20515%20863%20605%20C896%20660%20911%20736%20892%20792%20C876%20850%20843%20881%20772%20894%20C714%20904%20612%20905%20545%20898%20C412%20889%20326%20822%20325%20718%20C324%20611%20429%20470%20590%20464Z%22%2F%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22bloom2%22%20x1%3D%220.25%22%20y1%3D%220%22%20x2%3D%220.65%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23ffffff%22%2F%3E%3Cstop%20offset%3D%220.65%22%20stop-color%3D%22%23f7f3fc%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e3d4f9%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20fill%3D%22url(%23bloom2)%22%20d%3D%22M590%20464%20C666%20463%20721%20484%20753%20519%20C794%20563%20790%20635%20770%20704%20C741%20803%20665%20879%20545%20898%20C420%20898%20326%20832%20325%20721%20C322%20611%20432%20470%20590%20464Z%22%2F%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22bloom3%22%20x1%3D%220.2%22%20y1%3D%220%22%20x2%3D%220.85%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23d2fa54%22%2F%3E%3Cstop%20offset%3D%220.48%22%20stop-color%3D%22%2391d92a%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%234ba51e%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20fill%3D%22url(%23bloom3)%22%20d%3D%22M655%20492%20C659%20421%20710%20359%20775%20337%20C810%20325%20850%20322%20871%20330%20Q878%20332%20877%20345%20C880%20426%20825%20485%20764%20501%20C726%20512%20694%20506%20662%20502%20Q655%20501%20655%20492Z%22%2F%3E%3Cpath%20fill%3D%22%23429f23%22%20opacity%3D%22.22%22%20d%3D%22M659%20497%20C717%20438%20799%20384%20875%20358%20C868%20429%20824%20483%20764%20501%20C722%20512%20684%20505%20659%20497Z%22%2F%3E%0A%3Cg%20fill%3D%22%2315151e%22%3E%3Cellipse%20cx%3D%22477%22%20cy%3D%22671.5%22%20rx%3D%2232%22%20ry%3D%2256%22%20transform%3D%22rotate(11%20477%20671.5)%22%2F%3E%3Cellipse%20cx%3D%22586%22%20cy%3D%22678%22%20rx%3D%2232.5%22%20ry%3D%2257%22%20transform%3D%22rotate(11%20586%20678)%22%2F%3E%3C%2Fg%3E%0A%3C%2Fsvg%3E%0A" alt=""><span>BloomBox · Pre Shortcut</span></div>
+<section class="hero"><div class="app-icon" aria-hidden="true">B</div><div class="hero-copy"><h1>BloomBox</h1><div class="ready" id="status" role="status">BloomBox</div></div></section>
+<button type="button" id="open" hidden></button>
+<section hidden class="card" aria-labelledby="guideTitle">
+<div class="card-head"><h2 id="guideTitle">Añádela a tu inicio</h2><span class="count" id="count">1 DE 4</span></div><div class="track" aria-hidden="true"><span id="track"></span></div>
+<div class="demo" aria-hidden="true">
+<div class="panel" data-panel="0"><div class="ios-safari">
+<div class="ios-header"><span class="mock-tool">×</span><strong>adrifog.github.io</strong><span class="mock-tool">☰</span></div>
+<div class="ios-content"><div class="ios-preview"><span class="mini-app">B</span><div><strong>Pre Shortcut</strong><small>Acceso listo para añadir</small></div></div></div>
+<div class="ios-bottom"><div class="ios-circle">‹</div><div class="ios-capsule"><span class="ios-button ios-focus"><span class="cue"><span class="pointer"><svg viewBox="0 0 24 30"><path d="M9 2h6v14h7L12 28 2 16h7Z"/></svg></span></span><svg viewBox="0 0 24 24"><path d="M12 16V2m-4 4 4-4 4 4M7 9H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-2"/></svg></span><span class="ios-button"><svg viewBox="0 0 24 24"><path d="M20 7a8 8 0 1 0 1 9M20 2v5h-5"/></svg></span><span class="ios-button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 15 3-6 3 6-3-2z"/></svg></span></div></div>
+</div></div>
+<div class="panel" data-panel="1" hidden><div class="ios-safari share-under"><div class="ios-header"><span class="mock-tool">×</span><strong>adrifog.github.io</strong><span class="mock-tool">☰</span></div><div class="under-brand"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221024%22%20height%3D%221024%22%20viewBox%3D%22175%20162%20888%20888%22%3E%0A%3Ctitle%3EBloomBox%20mascot%20%E2%80%94%20default%20appearance%3C%2Ftitle%3E%0A%3Cdesc%3EDocumentation%20preview%20composed%20from%20the%20official%20AppIcon.icon%20vector%20layers.%3C%2Fdesc%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22background%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23c67bf6%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23520be9%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%3Crect%20x%3D%22175%22%20y%3D%22162%22%20width%3D%22888%22%20height%3D%22888%22%20rx%3D%22175%22%20fill%3D%22url(%23background)%22%2F%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22bloom0%22%20x1%3D%220.1%22%20y1%3D%220%22%20x2%3D%220.8%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23c6f645%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23429f20%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20fill%3D%22url(%23bloom0)%22%20d%3D%22M609%20485%20C544%20508%20483%20511%20449%20452%20C429%20415%20431%20370%20444%20342%20Q448%20335%20459%20336%20C534%20330%20597%20382%20607%20443%20Q612%20465%20609%20485Z%22%2F%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22bloom1%22%20x1%3D%220.18%22%20y1%3D%220%22%20x2%3D%220.95%22%20y2%3D%220.95%22%3E%3Cstop%20stop-color%3D%22%23b9f34e%22%2F%3E%3Cstop%20offset%3D%220.6%22%20stop-color%3D%22%2377bf31%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2351a154%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20fill%3D%22url(%23bloom1)%22%20d%3D%22M590%20464%20C706%20460%20808%20515%20863%20605%20C896%20660%20911%20736%20892%20792%20C876%20850%20843%20881%20772%20894%20C714%20904%20612%20905%20545%20898%20C412%20889%20326%20822%20325%20718%20C324%20611%20429%20470%20590%20464Z%22%2F%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22bloom2%22%20x1%3D%220.25%22%20y1%3D%220%22%20x2%3D%220.65%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23ffffff%22%2F%3E%3Cstop%20offset%3D%220.65%22%20stop-color%3D%22%23f7f3fc%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e3d4f9%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20fill%3D%22url(%23bloom2)%22%20d%3D%22M590%20464%20C666%20463%20721%20484%20753%20519%20C794%20563%20790%20635%20770%20704%20C741%20803%20665%20879%20545%20898%20C420%20898%20326%20832%20325%20721%20C322%20611%20432%20470%20590%20464Z%22%2F%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22bloom3%22%20x1%3D%220.2%22%20y1%3D%220%22%20x2%3D%220.85%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23d2fa54%22%2F%3E%3Cstop%20offset%3D%220.48%22%20stop-color%3D%22%2391d92a%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%234ba51e%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20fill%3D%22url(%23bloom3)%22%20d%3D%22M655%20492%20C659%20421%20710%20359%20775%20337%20C810%20325%20850%20322%20871%20330%20Q878%20332%20877%20345%20C880%20426%20825%20485%20764%20501%20C726%20512%20694%20506%20662%20502%20Q655%20501%20655%20492Z%22%2F%3E%3Cpath%20fill%3D%22%23429f23%22%20opacity%3D%22.22%22%20d%3D%22M659%20497%20C717%20438%20799%20384%20875%20358%20C868%20429%20824%20483%20764%20501%20C722%20512%20684%20505%20659%20497Z%22%2F%3E%0A%3Cg%20fill%3D%22%2315151e%22%3E%3Cellipse%20cx%3D%22477%22%20cy%3D%22671.5%22%20rx%3D%2232%22%20ry%3D%2256%22%20transform%3D%22rotate(11%20477%20671.5)%22%2F%3E%3Cellipse%20cx%3D%22586%22%20cy%3D%22678%22%20rx%3D%2232.5%22%20ry%3D%2257%22%20transform%3D%22rotate(11%20586%20678)%22%2F%3E%3C%2Fg%3E%0A%3C%2Fsvg%3E%0A" alt=""> BloomBox · Pre Shortcut</div><div class="under-icon">B</div><b class="under-name">BloomBox</b></div><div class="share-real collapsed"><div class="share-site"><span class="share-webicon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 16 2-6 6-2-2 6-6 2z"/></svg></span><div><strong>Pre Shortcut · BloomBox</strong><small>adrifog.github.io</small><span class="share-options">Options ›</span></div></div>
+<div class="share-strip share-contacts"><div><i class="person p1">●</i><span>···</span></div><div><i class="person p2">●</i><span>···</span></div><div><i class="person p3">●</i><span>···</span></div><div><i class="person p4">●</i><span>···</span></div></div>
+<div class="share-strip share-apps"><div><i class="app-square airdrop"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="2.5" fill="white" stroke="none"/><path d="M7.4 14.7a6.5 6.5 0 1 1 9.2 0M4.3 17.8a11 11 0 1 1 15.4 0"/><path d="m12 12 5.5 10h-11z" fill="white" stroke="none"/></svg></i><span>AirDrop</span></div><div><i class="app-square messages"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="white" stroke="none" d="M12 3C5.9 3 1 6.7 1 11.4c0 3 2.1 5.6 5.2 7L4 22l6-2.3c.7.1 1.3.1 2 .1 6.1 0 11-3.8 11-8.5S18.1 3 12 3z"/></svg></i><span>Messages</span></div><div><i class="app-square mail"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2" fill="white" stroke="none"/><path d="m3 6 9 7 9-7M3 18l6-6m6 0 6 6" stroke="#9cccf5"/></svg></i><span>Mail</span></div><div><i class="app-square bloom"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221024%22%20height%3D%221024%22%20viewBox%3D%22175%20162%20888%20888%22%3E%0A%3Ctitle%3EBloomBox%20mascot%20%E2%80%94%20default%20appearance%3C%2Ftitle%3E%0A%3Cdesc%3EDocumentation%20preview%20composed%20from%20the%20official%20AppIcon.icon%20vector%20layers.%3C%2Fdesc%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22background%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23c67bf6%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23520be9%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%3Crect%20x%3D%22175%22%20y%3D%22162%22%20width%3D%22888%22%20height%3D%22888%22%20rx%3D%22175%22%20fill%3D%22url(%23background)%22%2F%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22bloom0%22%20x1%3D%220.1%22%20y1%3D%220%22%20x2%3D%220.8%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23c6f645%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23429f20%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20fill%3D%22url(%23bloom0)%22%20d%3D%22M609%20485%20C544%20508%20483%20511%20449%20452%20C429%20415%20431%20370%20444%20342%20Q448%20335%20459%20336%20C534%20330%20597%20382%20607%20443%20Q612%20465%20609%20485Z%22%2F%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22bloom1%22%20x1%3D%220.18%22%20y1%3D%220%22%20x2%3D%220.95%22%20y2%3D%220.95%22%3E%3Cstop%20stop-color%3D%22%23b9f34e%22%2F%3E%3Cstop%20offset%3D%220.6%22%20stop-color%3D%22%2377bf31%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2351a154%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20fill%3D%22url(%23bloom1)%22%20d%3D%22M590%20464%20C706%20460%20808%20515%20863%20605%20C896%20660%20911%20736%20892%20792%20C876%20850%20843%20881%20772%20894%20C714%20904%20612%20905%20545%20898%20C412%20889%20326%20822%20325%20718%20C324%20611%20429%20470%20590%20464Z%22%2F%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22bloom2%22%20x1%3D%220.25%22%20y1%3D%220%22%20x2%3D%220.65%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23ffffff%22%2F%3E%3Cstop%20offset%3D%220.65%22%20stop-color%3D%22%23f7f3fc%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e3d4f9%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20fill%3D%22url(%23bloom2)%22%20d%3D%22M590%20464%20C666%20463%20721%20484%20753%20519%20C794%20563%20790%20635%20770%20704%20C741%20803%20665%20879%20545%20898%20C420%20898%20326%20832%20325%20721%20C322%20611%20432%20470%20590%20464Z%22%2F%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22bloom3%22%20x1%3D%220.2%22%20y1%3D%220%22%20x2%3D%220.85%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23d2fa54%22%2F%3E%3Cstop%20offset%3D%220.48%22%20stop-color%3D%22%2391d92a%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%234ba51e%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20fill%3D%22url(%23bloom3)%22%20d%3D%22M655%20492%20C659%20421%20710%20359%20775%20337%20C810%20325%20850%20322%20871%20330%20Q878%20332%20877%20345%20C880%20426%20825%20485%20764%20501%20C726%20512%20694%20506%20662%20502%20Q655%20501%20655%20492Z%22%2F%3E%3Cpath%20fill%3D%22%23429f23%22%20opacity%3D%22.22%22%20d%3D%22M659%20497%20C717%20438%20799%20384%20875%20358%20C868%20429%20824%20483%20764%20501%20C722%20512%20684%20505%20659%20497Z%22%2F%3E%0A%3Cg%20fill%3D%22%2315151e%22%3E%3Cellipse%20cx%3D%22477%22%20cy%3D%22671.5%22%20rx%3D%2232%22%20ry%3D%2256%22%20transform%3D%22rotate(11%20477%20671.5)%22%2F%3E%3Cellipse%20cx%3D%22586%22%20cy%3D%22678%22%20rx%3D%2232.5%22%20ry%3D%2257%22%20transform%3D%22rotate(11%20586%20678)%22%2F%3E%3C%2Fg%3E%0A%3C%2Fsvg%3E%0A" alt=""></i><span>BloomBox</span></div></div>
+<div class="share-strip share-actions"><div><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="12" height="14" rx="2"/><path d="M9 7V3h8l4 4v10h-6M17 3v5h4"/></svg></i><span>Copy</span></div><div><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.5" cy="12" r="4.2"/><circle cx="17.5" cy="12" r="4.2"/><path d="M10.7 12h2.6M1 11h1.5m19 0h1.5"/></svg></i><span>Add to<br>Reading List</span></div><div><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c-3-3-7-3-11-1v15c4-2 8-1 11 1 3-2 7-3 11-1V4c-4-2-8-2-11 1v15"/></svg></i><span>Add<br>Bookmark to…</span></div><div><i class="ios-focus"><span class="cue"><span class="pointer"><svg viewBox="0 0 24 30"><path d="M9 2h6v14h7L12 28 2 16h7Z"/></svg></span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 9 8 8 8-8"/></svg></i><span>View More</span></div></div></div></div>
+<div class="panel" data-panel="2" hidden><div class="share-real expanded"><div class="share-site"><span class="share-webicon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 16 2-6 6-2-2 6-6 2z"/></svg></span><div><strong>Pre Shortcut · BloomBox</strong><small>adrifog.github.io</small><span class="share-options">Options ›</span></div></div>
+<div class="share-strip share-contacts"><div><i class="person p1">●</i><span>···</span></div><div><i class="person p2">●</i><span>···</span></div><div><i class="person p3">●</i><span>···</span></div><div><i class="person p4">●</i><span>···</span></div></div>
+<div class="share-strip share-apps"><div><i class="app-square airdrop"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="2.5" fill="white" stroke="none"/><path d="M7.4 14.7a6.5 6.5 0 1 1 9.2 0M4.3 17.8a11 11 0 1 1 15.4 0"/><path d="m12 12 5.5 10h-11z" fill="white" stroke="none"/></svg></i><span>AirDrop</span></div><div><i class="app-square messages"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="white" stroke="none" d="M12 3C5.9 3 1 6.7 1 11.4c0 3 2.1 5.6 5.2 7L4 22l6-2.3c.7.1 1.3.1 2 .1 6.1 0 11-3.8 11-8.5S18.1 3 12 3z"/></svg></i><span>Messages</span></div><div><i class="app-square mail"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2" fill="white" stroke="none"/><path d="m3 6 9 7 9-7M3 18l6-6m6 0 6 6" stroke="#9cccf5"/></svg></i><span>Mail</span></div><div><i class="app-square bloom"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221024%22%20height%3D%221024%22%20viewBox%3D%22175%20162%20888%20888%22%3E%0A%3Ctitle%3EBloomBox%20mascot%20%E2%80%94%20default%20appearance%3C%2Ftitle%3E%0A%3Cdesc%3EDocumentation%20preview%20composed%20from%20the%20official%20AppIcon.icon%20vector%20layers.%3C%2Fdesc%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22background%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23c67bf6%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23520be9%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%3Crect%20x%3D%22175%22%20y%3D%22162%22%20width%3D%22888%22%20height%3D%22888%22%20rx%3D%22175%22%20fill%3D%22url(%23background)%22%2F%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22bloom0%22%20x1%3D%220.1%22%20y1%3D%220%22%20x2%3D%220.8%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23c6f645%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23429f20%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20fill%3D%22url(%23bloom0)%22%20d%3D%22M609%20485%20C544%20508%20483%20511%20449%20452%20C429%20415%20431%20370%20444%20342%20Q448%20335%20459%20336%20C534%20330%20597%20382%20607%20443%20Q612%20465%20609%20485Z%22%2F%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22bloom1%22%20x1%3D%220.18%22%20y1%3D%220%22%20x2%3D%220.95%22%20y2%3D%220.95%22%3E%3Cstop%20stop-color%3D%22%23b9f34e%22%2F%3E%3Cstop%20offset%3D%220.6%22%20stop-color%3D%22%2377bf31%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2351a154%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20fill%3D%22url(%23bloom1)%22%20d%3D%22M590%20464%20C706%20460%20808%20515%20863%20605%20C896%20660%20911%20736%20892%20792%20C876%20850%20843%20881%20772%20894%20C714%20904%20612%20905%20545%20898%20C412%20889%20326%20822%20325%20718%20C324%20611%20429%20470%20590%20464Z%22%2F%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22bloom2%22%20x1%3D%220.25%22%20y1%3D%220%22%20x2%3D%220.65%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23ffffff%22%2F%3E%3Cstop%20offset%3D%220.65%22%20stop-color%3D%22%23f7f3fc%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e3d4f9%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20fill%3D%22url(%23bloom2)%22%20d%3D%22M590%20464%20C666%20463%20721%20484%20753%20519%20C794%20563%20790%20635%20770%20704%20C741%20803%20665%20879%20545%20898%20C420%20898%20326%20832%20325%20721%20C322%20611%20432%20470%20590%20464Z%22%2F%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22bloom3%22%20x1%3D%220.2%22%20y1%3D%220%22%20x2%3D%220.85%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23d2fa54%22%2F%3E%3Cstop%20offset%3D%220.48%22%20stop-color%3D%22%2391d92a%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%234ba51e%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20fill%3D%22url(%23bloom3)%22%20d%3D%22M655%20492%20C659%20421%20710%20359%20775%20337%20C810%20325%20850%20322%20871%20330%20Q878%20332%20877%20345%20C880%20426%20825%20485%20764%20501%20C726%20512%20694%20506%20662%20502%20Q655%20501%20655%20492Z%22%2F%3E%3Cpath%20fill%3D%22%23429f23%22%20opacity%3D%22.22%22%20d%3D%22M659%20497%20C717%20438%20799%20384%20875%20358%20C868%20429%20824%20483%20764%20501%20C722%20512%20684%20505%20659%20497Z%22%2F%3E%0A%3Cg%20fill%3D%22%2315151e%22%3E%3Cellipse%20cx%3D%22477%22%20cy%3D%22671.5%22%20rx%3D%2232%22%20ry%3D%2256%22%20transform%3D%22rotate(11%20477%20671.5)%22%2F%3E%3Cellipse%20cx%3D%22586%22%20cy%3D%22678%22%20rx%3D%2232.5%22%20ry%3D%2257%22%20transform%3D%22rotate(11%20586%20678)%22%2F%3E%3C%2Fg%3E%0A%3C%2Fsvg%3E%0A" alt=""></i><span>BloomBox</span></div></div>
+<div class="share-strip share-actions"><div><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="12" height="14" rx="2"/><path d="M9 7V3h8l4 4v10h-6M17 3v5h4"/></svg></i><span>Copy</span></div><div><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.5" cy="12" r="4.2"/><circle cx="17.5" cy="12" r="4.2"/><path d="M10.7 12h2.6M1 11h1.5m19 0h1.5"/></svg></i><span>Add to<br>Reading List</span></div><div><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c-3-3-7-3-11-1v15c4-2 8-1 11 1 3-2 7-3 11-1V4c-4-2-8-2-11 1v15"/></svg></i><span>Add<br>Bookmark to…</span></div><div><i class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 15 8-8 8 8"/></svg></i><span>View Less</span></div></div><div class="share-list"><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 19H4V3h13v8M7 7h7M7 11h4"/><circle cx="16" cy="16" r="4"/><path d="m19 19 3 3"/></svg><span>Find on Page</span></div><div class="share-target ios-focus"><span class="cue"><span class="pointer"><svg viewBox="0 0 24 30"><path d="M9 2h6v14h7L12 28 2 16h7Z"/></svg></span></span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7 12h10m-5-5v10"/></svg><span>Add to Home Screen</span></div></div></div></div>
+<div class="panel" data-panel="3" hidden><div class="ios-addscreen">
+<div class="ios-add-head"><span class="close">×</span><b>Add to Home Screen</b><span class="ios-real-add ios-focus"><span class="cue"><span class="pointer"><svg viewBox="0 0 24 30"><path d="M9 2h6v14h7L12 28 2 16h7Z"/></svg></span></span>Add</span></div>
+<div class="ios-edit"><span class="ios-icon">B</span><div class="ios-info"><strong>BloomBox</strong><small>https://adrifog.github.io/Bloombox-iOS…</small></div></div>
+<div class="ios-toggle-row"><span>Open as Web App</span><span class="ios-switch"></span></div><p class="ios-caption">An icon will be added to your Home Screen.</p>
+</div></div>
+</div>
+<h3 aria-live="polite" class="step-head" id="head">Toca Compartir</h3><p class="step-detail" id="detail">Toca el icono de compartir (flecha hacia arriba), abajo a la derecha.</p>
+<div class="step-controls"><button id="prev" type="button" aria-label="Paso anterior">‹</button><div class="dots" aria-label="Pasos de la guía"><button type="button" data-step="0" aria-label="Paso 1"><span></span></button><button type="button" data-step="1" aria-label="Paso 2"><span></span></button><button type="button" data-step="2" aria-label="Paso 3"><span></span></button><button type="button" data-step="3" aria-label="Paso 4"><span></span></button></div><button id="next" type="button" aria-label="Siguiente paso">›</button></div>
+</section>
+<p hidden class="bottom-note">Demostración visual de iOS 27 · no son controles del sistema.</p>
+</main>
+<script>
+const by=id=>document.getElementById(id);
+const guide=document.querySelector(".card");
+const note=document.querySelector(".bottom-note");
+const button=by("open");
+const status=by("status");
+const steps=tr([
+ ["Toca Compartir","Toca la flecha hacia arriba en la barra inferior."],
+ ["Toca Ver más","Si aparece «View More», toca la flecha hacia abajo."],
+ ["Añadir a pantalla de inicio","Toca «Add to Home Screen», debajo de «Find on Page»."],
+ ["Confirma con Añadir","Si ves «Open as Web App», déjalo activo y toca «Add»."]
+],[
+ ["Tap Share","Tap the upward arrow in the bottom toolbar."],
+ ["Tap View More","If you see View More, tap the downward arrow."],
+ ["Add to Home Screen","Tap Add to Home Screen below Find on Page."],
+ ["Confirm with Add","Keep Open as Web App on if shown, then tap Add."]
+],[
+ ["Toque em Compartilhar","Toque na seta para cima na barra inferior."],
+ ["Toque em Ver Mais","Se aparecer “View More”, toque na seta para baixo."],
+ ["Adicionar à Tela de Início","Toque em “Add to Home Screen” abaixo de “Find on Page”."],
+ ["Confirme em Adicionar","Se aparecer “Open as Web App”, deixe ativo e toque em “Add”."]
+]);
+by("guideTitle").textContent=tr("Añádela a tu inicio","Add to Home Screen","Adicionar à Tela de Início");
+note.textContent=tr("Demostración visual · No son controles del sistema.","Visual guide · These are not system controls.","Guia visual · Não são controles do sistema.");
+by("prev").setAttribute("aria-label",tr("Paso anterior","Previous step","Passo anterior"));
+document.querySelector(".dots").setAttribute("aria-label",tr("Pasos","Steps","Passos"));
+document.querySelectorAll("[data-step]").forEach((el,i)=>el.setAttribute("aria-label",tr("Paso ","Step ","Passo ")+(i+1)+", "+steps[i][0]));
+const ready=tr("Acceso listo para añadir","Ready to add","Pronto para adicionar");
+document.querySelector(".ios-preview small").textContent=ready;
+button.textContent=tr("Abrir en BloomBox","Open in BloomBox","Abrir no BloomBox");
+const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+let current=0,timer=null,playing=false,attempted=false,invalidated=false,checked=false;
+function valid() { return shortcut && !invalidated && location.href===initial; }
+function attempt(manual=false) {
+  if (!checked || !valid() || !standalone || document.visibilityState!=="visible" || (attempted&&!manual)) return;
+  attempted=true;
+  try { location.assign(shortcut.target); } catch { /* The explicit button stays available. */ }
+}
+function render() {
+  const active=valid();
+  const instructions=active&&!standalone;
+  const title=active?shortcut.label:"BloomBox";
+  document.querySelectorAll("h1,.under-name,.ios-info strong,.ios-preview strong,.share-site strong").forEach(el=>el.textContent=title);
+  document.querySelectorAll(".app-icon,.mini-app,.ios-icon,.under-icon").forEach(el=>{
+    el.replaceChildren();
+    if(active){const img=new Image();img.alt="";img.src=iconURL;el.appendChild(img);}
+  });
+  guide.hidden=note.hidden=!instructions;
+  button.hidden=!active||!standalone;
+  status.textContent=!active?tr("Crea otro acceso en BloomBox.","Create a new shortcut in BloomBox.","Crie outro acesso no BloomBox."):
+    instructions?ready:tr("Si no se abre, toca el botón.","If it doesn’t open, tap below.","Se não abrir, toque abaixo.");
+  if(instructions){fitDemo();show(0,true);}
+  else {playing=false;clearTimeout(timer);attempt();}
+}
+button.addEventListener("click",event=>{if(event.isTrusted)attempt(true);});
+window.addEventListener("hashchange",()=>{
+  invalidated=true;
+  document.querySelectorAll("link[rel=icon],link[rel=apple-touch-icon]").forEach(link=>link.remove());
+  setIdentity("BloomBox","");
+  render();
+});
+document.addEventListener("visibilitychange",()=>{schedule();attempt();});
+window.addEventListener("pageshow",()=>attempt());
+const demo=document.querySelector(".demo");function fitDemo(){demo.style.setProperty("--share-fit",String(Math.min(demo.clientWidth/320,demo.clientHeight/340,1)));}if(typeof ResizeObserver==="function"){new ResizeObserver(fitDemo).observe(demo);}window.addEventListener("resize",fitDemo);fitDemo();
+function show(n,auto=false){clearTimeout(timer);current=Math.min(3,Math.max(0,n));by("count").textContent=(current+1)+tr(" DE 4"," OF 4"," DE 4");by("track").style.transform=`scaleX(${(current+1)/4})`;by("head").textContent=steps[current][0];by("detail").textContent=steps[current][1];by("prev").disabled=current===0;by("next").textContent=current===3?"↻":"›";by("next").setAttribute("aria-label",current===3?tr("Repetir guía","Replay guide","Repetir guia"):tr("Siguiente paso","Next step","Próximo passo"));
+document.querySelectorAll("[data-panel]").forEach(el=>el.hidden=Number(el.dataset.panel)!==current);document.querySelectorAll("[data-step]").forEach(el=>{if(Number(el.dataset.step)===current)el.setAttribute("aria-current","step");else el.removeAttribute("aria-current")});
+playing=auto&&!reduced.matches&&current<3;
+schedule();}
+function schedule(){
+  clearTimeout(timer);
+  document.documentElement.classList.toggle("paused",document.hidden);
+  if(playing&&!document.hidden)timer=setTimeout(()=>show(current+1,true),3000);
+}
+reduced.addEventListener("change",()=>{if(reduced.matches)playing=false;schedule()});
+by("prev").addEventListener("click",()=>show(current-1));by("next").addEventListener("click",()=>current===3?show(0,true):show(current+1));document.querySelectorAll("[data-step]").forEach(el=>el.addEventListener("click",()=>show(Number(el.dataset.step))));
+document.querySelector(".step-controls").addEventListener("focusin",()=>{playing=false;clearTimeout(timer);});
+function startPage() {
+  checked=true;
+  render();
+}
+if (shortcut?.png) {
+  // Reject even a CRC-correct PNG if its image stream cannot be decoded.
+  const check=new Image();
+  check.src=iconURL;
+  check.decode().then(startPage,()=>{
+    shortcut=null;
+    document.querySelectorAll("link[rel=icon],link[rel=apple-touch-icon]").forEach(link=>link.remove());
+    iconURL=setIdentity("BloomBox","");
+    startPage();
+  });
+} else startPage();
+</script></body></html>
