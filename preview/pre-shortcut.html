@@ -140,10 +140,40 @@ button[disabled]{opacity:.4;cursor:default}
 .share-list svg{width:18px;height:18px;flex:none}
 .share-target{border-radius:8px;background:#ffffff0b}
 @media(max-width:350px){.share-real.collapsed{padding:9px 9px 6px}.share-real.expanded{padding:9px}.share-strip i{width:36px;height:36px}.share-strip>div{font-size:8px}.share-site strong{font-size:11px}}
+
+/* Compact, stable one-screen guide. Reserve room for Safari's floating toolbar. */
+main{width:100%;height:min(586px,calc(100svh - 64px));min-height:370px;padding:10px 14px 8px;display:flex;flex-direction:column;gap:8px}
+.brand{flex:none;font-size:13px;line-height:1.2}.brand img{width:24px;height:24px;border-radius:7px}
+.hero{flex:none;display:flex;align-items:center;justify-content:center;gap:11px;text-align:left;padding:4px 0}
+.app-icon{width:54px;height:54px;margin:0;border-radius:15px;font-size:28px;flex:none}
+.hero h1{font-size:23px;line-height:1.15;margin:0 0 4px}
+.ready{font-size:10px;padding:4px 8px;gap:5px}.ready i{width:6px;height:6px}
+.card{display:flex;flex-direction:column;flex:1;min-height:0;padding:11px;gap:6px;border-radius:22px}
+.card-head{margin:0;flex:none;gap:5px}.card-head h2{font-size:16px}.count{font-size:11px;white-space:nowrap}
+.track{margin:0;height:3px;flex:none}
+.demo,.demo:has([data-panel="1"]:not([hidden])),.demo:has([data-panel="2"]:not([hidden])){height:auto;flex:1;min-height:0;position:relative}
+.demo .panel{height:100%;animation:fade-in .24s ease-out}
+.demo .panel[data-panel="1"],.demo .panel[data-panel="2"]{position:absolute;top:50%;left:50%;width:320px;height:340px;transform:translate(-50%,-50%) scale(var(--share-fit, .8));transform-origin:center;border-radius:17px}
+.share-real.collapsed{padding:8px 12px 6px}.share-real.expanded{padding:8px 12px}
+.share-site{gap:8px;padding-bottom:6px}.share-webicon{width:39px;height:39px}
+.share-options{padding:4px 9px;font-size:10px;margin-top:4px}
+.share-strip{padding:6px 0;gap:4px}.share-strip i{width:35px;height:35px}.share-strip>div{gap:3px;font-size:9px}.share-strip svg{width:21px;height:21px}
+.share-actions{padding-bottom:4px}.share-list{margin-top:5px}.share-list>div{height:31px}
+.ios-content{height:calc(100% - 91px);padding:7px}.ios-preview{padding:8px}
+.ios-add-head{height:44px}.ios-edit{padding:10px}.ios-toggle-row{margin-top:13px}.ios-caption{margin-top:6px}
+.step-head{margin:0;font-size:15px;line-height:1.2;flex:none}
+.step-detail{font-size:12.5px;line-height:1.3;min-height:34px;margin:0;flex:none}
+.step-controls{margin:0;gap:3px;flex:none}.step-controls>button{height:44px}
+.dots{gap:0}.dots button{width:44px;height:44px;min-width:44px}
+.bottom-note{flex:none;margin:0;font-size:10px;line-height:1.2}
+@keyframes fade-in{from{opacity:0}to{opacity:1}}
+@media(max-height:640px){main{padding:7px 10px 5px;gap:5px}.hero{padding:0}.app-icon{width:45px;height:45px;font-size:24px}.hero h1{font-size:20px}.card{padding:8px;gap:5px}.step-detail{font-size:12px;min-height:31px}.brand img{width:20px;height:20px}}
+@media(max-width:340px){.card{padding:9px}.step-detail{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.demo .panel,.ios-focus{animation:none}}
 </style></head>
 <body><main>
 <div class="brand"><img src="../assets/bloombox.svg" alt=""><span>BloomBox · Pre Shortcut</span></div>
-<section class="hero"><div class="app-icon" aria-hidden="true">♪</div><h1>TikTok</h1><p>Tu app, a un toque de distancia.</p><div class="ready"><i></i>Acceso listo para añadir</div></section>
+<section class="hero"><div class="app-icon" aria-hidden="true">♪</div><div class="hero-copy"><h1>TikTok</h1><div class="ready"><i></i>Acceso listo para añadir</div></div></section>
 <section class="card" aria-labelledby="guideTitle">
 <div class="card-head"><h2 id="guideTitle">Añádela a tu inicio</h2><span class="count" id="count">1 DE 4</span></div><div class="track" aria-hidden="true"><span id="track"></span></div>
 <div class="demo" aria-hidden="true">
@@ -166,15 +196,16 @@ button[disabled]{opacity:.4;cursor:default}
 <div class="ios-toggle-row"><span>Open as Web App</span><span class="ios-switch"></span></div><p class="ios-caption">An icon will be added to your Home Screen.</p>
 </div></div>
 </div>
-<h3 class="step-head" id="head">Toca Compartir</h3><p class="step-detail" id="detail">El botón con una flecha hacia arriba se encuentra en la parte inferior del navegador.</p>
+<h3 class="step-head" id="head">Toca Compartir</h3><p class="step-detail" id="detail">Toca el icono de compartir (flecha hacia arriba), abajo a la derecha.</p>
 <div class="step-controls"><button id="prev" type="button" aria-label="Paso anterior">‹</button><div class="dots" aria-label="Pasos de la guía"><button type="button" data-step="0" aria-label="Paso 1"><span></span></button><button type="button" data-step="1" aria-label="Paso 2"><span></span></button><button type="button" data-step="2" aria-label="Paso 3"><span></span></button><button type="button" data-step="3" aria-label="Paso 4"><span></span></button></div><button id="next" type="button" aria-label="Siguiente paso">›</button></div>
 </section>
 <p class="bottom-note">Demostración visual de iOS 27 · no son controles del sistema.</p>
 </main>
 <script>
-"use strict";const steps=[["Toca Compartir","El botón con una flecha hacia arriba se encuentra en la parte inferior del navegador."],["Toca Ver más","Primero aparece la hoja Compartir. Toca «View More» (Ver más), el botón circular con la flecha hacia abajo."],["Añadir a pantalla de inicio","En el menú expandido, toca «Add to Home Screen» (Añadir a pantalla de inicio), debajo de Find on Page."],["Confirma y listo","Deja activado «Abrir como app web» y toca Añadir. El icono aparecerá en tu inicio."]];
+"use strict";const steps=[["Toca Compartir","Toca el icono de compartir (flecha hacia arriba), abajo a la derecha."],["Toca Ver más","Toca «View More» (Ver más), la flecha hacia abajo en Compartir."],["Añadir a pantalla de inicio","Toca «Add to Home Screen», debajo de Find on Page."],["Confirma y listo","Deja «Open as Web App» activado y toca «Add»."]];
 const reduced=matchMedia("(prefers-reduced-motion: reduce)");let current=0,timer=null;
 const by=id=>document.getElementById(id);
+const demo=document.querySelector(".demo");function fitDemo(){demo.style.setProperty("--share-fit",String(Math.min(demo.clientWidth/320,demo.clientHeight/340,1)));}if(typeof ResizeObserver==="function"){new ResizeObserver(fitDemo).observe(demo);}window.addEventListener("resize",fitDemo);fitDemo();
 function show(n,auto=false){clearTimeout(timer);current=Math.min(3,Math.max(0,n));by("count").textContent=(current+1)+" DE 4";by("track").style.width=(current+1)*100/4+"%";by("head").textContent=steps[current][0];by("detail").textContent=steps[current][1];by("prev").disabled=current===0;by("next").textContent=current===3?"↻":"›";by("next").setAttribute("aria-label",current===3?"Repetir guía":"Siguiente paso");
 document.querySelectorAll("[data-panel]").forEach(el=>el.hidden=Number(el.dataset.panel)!==current);document.querySelectorAll("[data-step]").forEach(el=>{if(Number(el.dataset.step)===current)el.setAttribute("aria-current","step");else el.removeAttribute("aria-current")});
 if(auto&&!reduced.matches&&current<3&&!document.hidden)timer=setTimeout(()=>show(current+1,true),5500);}
