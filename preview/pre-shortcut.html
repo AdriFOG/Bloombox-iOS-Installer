@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Pre Shortcut · BloomBox</title>
+<style>
+:root{font:16px system-ui,-apple-system,sans-serif;color:#f9f7ff;background:#100d22;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;background:radial-gradient(ellipse at 12% 0%,#6245ba60,transparent 38%),radial-gradient(ellipse at 90% 28%,#a64f9460,transparent 45%),linear-gradient(160deg,#1a1436,#0d0b17 75%);}
+main{max-width:460px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 22px calc(24px + env(safe-area-inset-bottom));}
+.brand{display:flex;align-items:center;gap:9px;color:#eee6ff;font-size:14px;font-weight:650}
+.brand img{width:28px;height:28px;border-radius:8px}
+.hero{text-align:center;padding:22px 0 18px}
+.app-icon{width:90px;height:90px;display:grid;place-items:center;margin:0 auto 12px;border-radius:25px;background:linear-gradient(150deg,#252632,#0c0c0f);box-shadow:0 14px 30px #0006, inset 0 0 1px 1px #ffffff35;font-size:44px;font-weight:750;}
+.hero h1{font-size:28px;margin:0;font-weight:750;letter-spacing:-.5px}.hero p{color:#d4c9eb;margin:7px 0 12px;font-size:15px}
+.ready{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:#a9f5d0;background:#8effbc18;padding:6px 12px;border-radius:99px;border:1px solid #8effbc26;font-weight:650}
+.ready i{width:7px;height:7px;border-radius:50%;background:#71edac;box-shadow:0 0 10px #71edac88}
+.card{padding:17px;background:linear-gradient(140deg,#ffffff16,#ffffff09);border:1px solid #ffffff20;border-radius:25px;box-shadow:0 18px 40px #05021050}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.card-head h2{font-size:18px;letter-spacing:-.25px;margin:0}.count{font-size:12px;font-weight:700;letter-spacing:.4px;color:#c5a8ff}
+.track{height:4px;border-radius:10px;background:#ffffff15;overflow:hidden;margin-bottom:16px}
+.track span{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,#8d80ff,#e9a3fa);width:33.333%;transition:width .35s ease}
+.demo{height:178px;position:relative;overflow:hidden;border-radius:18px;background:#141124;border:1px solid #ffffff13}
+.panel{height:100%;padding:14px;animation:enter .35s ease-out;}
+.panel[hidden]{display:none}
+.mock-title{font-size:11px;letter-spacing:.6px;font-weight:700;color:#b9acd7;text-align:center;margin:0 0 8px}
+.mock-card{width:65%;margin:12px auto 0;background:#ffffff09;border:1px solid #ffffff16;border-radius:12px;text-align:center;padding:11px 5px;font-size:13px;color:#d7caef;}
+.mock-toolbar{display:flex;align-items:center;gap:11px;justify-content:flex-end;position:absolute;left:10px;right:13px;bottom:13px}
+.mock-tool{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#3b3654;color:#fff;position:relative;font-size:23px}
+.mock-tool svg{width:23px;height:23px}
+.focus{outline:2px solid #d2adff;box-shadow:0 0 0 5px #cb8cff37;animation:focus 1.25s ease-out 2;}
+.mock-sheet{background:#322c43;border-radius:16px;padding:11px;display:grid;gap:7px}
+.mock-row{padding:9px 11px;border-radius:10px;background:#ffffff0e;font-size:13px;color:#eee5ff;display:flex;justify-content:space-between;align-items:center}
+.mock-sheet .focus{background:#634887}
+.mock-nav{display:flex;align-items:center;justify-content:space-between;font-size:14px;margin:7px 0 12px;color:#cac1da}
+.mock-add{border-radius:20px;background:#2879e5;color:white;padding:8px 15px;font-size:14px;font-weight:650}
+.mock-app{display:flex;gap:10px;align-items:center;padding:9px;background:#ffffff08;border-radius:13px;font-size:14px}
+.mock-app i{width:36px;height:36px;border-radius:10px;background:linear-gradient(150deg,#252632,#0c0c0f);font-size:22px;display:grid;place-items:center;font-style:normal}
+.mock-toggle{margin:9px 0 0;display:flex;align-items:center;justify-content:space-between;color:#d5c8eb;font-size:12px}
+.mock-toggle b{display:block;width:31px;height:18px;border-radius:99px;background:#50be78;position:relative}
+.mock-toggle b:after{content:"";position:absolute;right:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff}
+.step-head{font-size:18px;margin:14px 0 4px;letter-spacing:-.2px}
+.step-detail{font-size:14px;color:#d4c9eb;line-height:1.45;min-height:42px;margin:0}
+.step-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
+button{font:inherit;border:0;min-width:44px;min-height:44px;border-radius:14px;background:#ffffff10;color:#f1e9ff;cursor:pointer;}
+button:focus-visible{outline:2px solid #eab8ff;outline-offset:3px}
+button[disabled]{opacity:.4;cursor:default}
+.dots{display:flex;gap:8px}
+.dots button{width:44px;height:44px;background:transparent;display:grid;place-items:center}
+.dots button span{width:8px;height:8px;border-radius:99px;background:#ffffff38}
+.dots button[aria-current="step"] span{width:20px;background:#cba4ff}
+.bottom-note{margin:14px 0 0;color:#b8abd2;text-align:center;font-size:12px;line-height:1.45}
+@keyframes focus{0%,100%{box-shadow:0 0 0 4px #cb8cff25}50%{box-shadow:0 0 0 10px #cb8cff0f}}
+@keyframes enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.panel,.focus{animation:none}.track span{transition:none}}
+@media(max-height:720px){.hero{padding:12px 0 12px}.app-icon{width:70px;height:70px;font-size:36px}.demo{height:160px}.card{padding:14px}}
+</style></head>
+<body><main>
+<div class="brand"><img src="../assets/bloombox.svg" alt=""><span>BloomBox · Pre Shortcut</span></div>
+<section class="hero"><div class="app-icon" aria-hidden="true">♪</div><h1>TikTok</h1><p>Tu app, a un toque de distancia.</p><div class="ready"><i></i>Acceso listo para añadir</div></section>
+<section class="card" aria-labelledby="guideTitle">
+<div class="card-head"><h2 id="guideTitle">Añádela a tu inicio</h2><span class="count" id="count">1 DE 3</span></div><div class="track" aria-hidden="true"><span id="track"></span></div>
+<div class="demo" aria-hidden="true">
+<div class="panel" data-panel="0"><p class="mock-title">DEMO · SAFARI INTEGRADO</p><div class="mock-card">Tu acceso está listo</div><div class="mock-toolbar"><div class="mock-tool focus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V2m-4 4 4-4 4 4M7 9H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-2"/></svg></div><div class="mock-tool">↻</div><div class="mock-tool">◉</div></div></div>
+<div class="panel" data-panel="1" hidden><p class="mock-title">DEMO · MENÚ COMPARTIR</p><div class="mock-sheet"><div class="mock-row">Copiar <span>▢</span></div><div class="mock-row focus">Añadir a pantalla de inicio <span>＋</span></div><div class="mock-row">Editar acciones <span>…</span></div></div></div>
+<div class="panel" data-panel="2" hidden><p class="mock-title">DEMO · CONFIRMAR</p><div class="mock-nav"><span>Cancelar</span><span class="mock-add focus">Añadir</span></div><div class="mock-app"><i>♪</i>TikTok</div><div class="mock-toggle"><span>Abrir como app web</span><b></b></div></div>
+</div>
+<h3 class="step-head" id="head">Toca Compartir</h3><p class="step-detail" id="detail">El botón con una flecha hacia arriba se encuentra en la parte inferior del navegador.</p>
+<div class="step-controls"><button id="prev" type="button" aria-label="Paso anterior">‹</button><div class="dots" aria-label="Pasos de la guía"><button type="button" data-step="0" aria-label="Paso 1"><span></span></button><button type="button" data-step="1" aria-label="Paso 2"><span></span></button><button type="button" data-step="2" aria-label="Paso 3"><span></span></button></div><button id="next" type="button" aria-label="Siguiente paso">›</button></div>
+</section>
+<p class="bottom-note">Maqueta interactiva · los controles del ejemplo solo ilustran los pasos. No instala ni abre una app.</p>
+</main>
+<script>
+"use strict";const steps=[["Toca Compartir","El botón con una flecha hacia arriba se encuentra en la parte inferior del navegador."],["Añadir a pantalla de inicio","Busca esa opción en el menú de compartir. Si no aparece, desplázate hasta Editar acciones."],["Confirma y listo","Deja activado «Abrir como app web» y toca Añadir. El icono aparecerá en tu inicio."]];
+const reduced=matchMedia("(prefers-reduced-motion: reduce)");let current=0,timer=null;
+const by=id=>document.getElementById(id);
+function show(n,auto=false){clearTimeout(timer);current=Math.min(2,Math.max(0,n));by("count").textContent=(current+1)+" DE 3";by("track").style.width=(current+1)*100/3+"%";by("head").textContent=steps[current][0];by("detail").textContent=steps[current][1];by("prev").disabled=current===0;by("next").textContent=current===2?"↻":"›";by("next").setAttribute("aria-label",current===2?"Repetir guía":"Siguiente paso");
+document.querySelectorAll("[data-panel]").forEach(el=>el.hidden=Number(el.dataset.panel)!==current);document.querySelectorAll("[data-step]").forEach(el=>{if(Number(el.dataset.step)===current)el.setAttribute("aria-current","step");else el.removeAttribute("aria-current")});
+if(auto&&!reduced.matches&&current<2&&!document.hidden)timer=setTimeout(()=>show(current+1,true),4500);}
+by("prev").addEventListener("click",()=>show(current-1));by("next").addEventListener("click",()=>current===2?show(0,true):show(current+1));document.querySelectorAll("[data-step]").forEach(el=>el.addEventListener("click",()=>show(Number(el.dataset.step))));document.addEventListener("visibilitychange",()=>{if(document.hidden)clearTimeout(timer)});show(0,true);
+</script></body></html>
