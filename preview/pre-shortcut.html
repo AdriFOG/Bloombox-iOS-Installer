@@ -55,6 +55,55 @@ button[disabled]{opacity:.4;cursor:default}
 @keyframes enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.panel,.focus{animation:none}.track span{transition:none}}
 @media(max-height:720px){.hero{padding:12px 0 12px}.app-icon{width:70px;height:70px;font-size:36px}.demo{height:160px}.card{padding:14px}}
+
+/* iOS 27 visual study, rendered inside a clearly labelled tutorial. */
+.demo{height:236px;background:#100e19;border:1px solid #ffffff21}
+.demo .panel{padding:0;position:relative;background:#0e0d17}
+.ios-safari{height:100%;border-radius:17px;overflow:hidden;background:#120f20;position:relative;}
+.ios-header{height:37px;display:flex;align-items:center;justify-content:space-between;padding:4px 8px;background:#1a1728;border-bottom:1px solid #ffffff13;}
+.ios-header .mock-tool{width:28px;height:28px;font-size:19px;background:#383347;border:1px solid #ffffff11}
+.ios-header strong{font-size:10px;letter-spacing:-.1px;font-weight:500;color:white}
+.ios-header svg{width:15px!important;height:15px!important}
+.ios-content{height:115px;display:grid;place-items:center;padding:14px}
+.ios-preview{background:#211a32;border:1px solid #ffffff18;border-radius:14px;width:78%;padding:10px 11px;display:flex;align-items:center;gap:9px;font-size:11px;line-height:1.4}
+.ios-preview .mini-app,.ios-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#181a20;color:#fff;font-size:20px;flex:none}
+.ios-preview strong{display:block;font-size:13px}.ios-preview small{color:#c7bfd7;font-size:10px}
+.ios-bottom{position:absolute;left:8px;right:8px;bottom:9px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ios-circle,.ios-capsule{height:35px;background:linear-gradient(145deg,#5a526b88,#302c41a8);border:1px solid #ffffff28;border-radius:99px;box-shadow:0 5px 12px #0005,inset 0 1px 0 #ffffff16;display:flex;align-items:center;justify-content:center;}
+.ios-circle{width:35px;font-size:23px;color:#ffffff6e;flex:none}
+.ios-capsule{padding:0 7px;gap:6px}
+.ios-capsule svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;}
+.ios-button{width:32px;height:32px;border-radius:50%;display:grid;place-items:center}
+.ios-focus{outline:2px solid #d2adff;box-shadow:0 0 0 4px #cb8cff37;animation:focus 1.25s ease-out 2}
+.ios-handle{width:31px;height:3px;border-radius:10px;background:#86868b;margin:7px auto 8px;}
+.ios-share-bg{background:linear-gradient(#0c0b13,#15131e);height:100%;padding-top:12px}
+.ios-share{background:#252528;border:1px solid #ffffff18;border-radius:15px 15px 0 0;height:100%;padding:0 9px;}
+.ios-site{display:flex;gap:8px;align-items:center;border-bottom:1px solid #ffffff17;padding:0 4px 7px;}
+.ios-site .ios-icon{width:26px;height:26px;font-size:15px;border-radius:7px}
+.ios-site strong{font-size:11px;display:block;color:#fff}
+.ios-site small{font-size:9px;color:#9b9ba0;display:block}
+.ios-share-strip{display:flex;gap:12px;justify-content:center;padding:8px 0 7px;border-bottom:1px solid #ffffff16}
+.ios-short-action{display:grid;justify-items:center;gap:3px;font-size:8px;color:#ddd}
+.ios-short-action i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#45454b;color:white;font-style:normal;font-size:15px}
+.ios-short-action svg{width:15px;height:15px}
+.ios-actions{margin-top:7px;border-radius:10px;background:#343438;padding:2px 7px}
+.ios-action{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:white;padding:7px 3px;min-height:28px}
+.ios-action+.ios-action{border-top:1px solid #ffffff1b}
+.ios-action.highlight{border-radius:5px;outline:2px solid #b98cff;background:#484053;animation:focus 1.25s ease-out 2}
+.ios-addscreen{height:100%;background:#1c1c1e;border-radius:15px;overflow:hidden;}
+.ios-add-head{height:54px;padding:5px 9px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #3a3a3c;color:white;gap:4px}
+.ios-add-head .close{width:29px;height:29px;display:grid;place-items:center;border-radius:50%;background:#333337;border:1px solid #48484c;font-size:21px}
+.ios-add-head b{font-size:12px;text-align:center;line-height:1.2}
+.ios-real-add{background:#0a84ff;color:white;border-radius:19px;padding:7px 13px;font-weight:700;font-size:12px}
+.ios-edit{display:flex;align-items:center;gap:10px;padding:15px 10px;background:#2c2c2e;border-bottom:1px solid #49494c;}
+.ios-edit .ios-icon{width:43px;height:43px;border-radius:10px}
+.ios-info{min-width:0;flex:1}.ios-info strong{color:white;font-size:14px;display:block;font-weight:500;padding-bottom:5px;border-bottom:1px solid #48484a}
+.ios-info small{color:#a3a3aa;display:block;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-top:5px}
+.ios-toggle-row{margin:22px 0 0;background:#2c2c2e;display:flex;align-items:center;justify-content:space-between;padding:9px 10px;font-size:13px;color:#fff;border-block:1px solid #414145;}
+.ios-switch{height:21px;width:39px;border-radius:20px;background:#65cd67;position:relative}.ios-switch:after{content:"";position:absolute;top:2px;right:2px;width:17px;height:17px;background:#fff;border-radius:50%}
+.ios-caption{margin:7px 11px;color:#99999d;font-size:10px;line-height:1.3}
+@media(max-height:720px){.demo{height:220px}.ios-content{height:105px}}
+@media(prefers-reduced-motion:reduce){.ios-focus,.ios-action.highlight{animation:none}}
 </style></head>
 <body><main>
 <div class="brand"><img src="../assets/bloombox.svg" alt=""><span>BloomBox · Pre Shortcut</span></div>
@@ -62,17 +111,29 @@ button[disabled]{opacity:.4;cursor:default}
 <section class="card" aria-labelledby="guideTitle">
 <div class="card-head"><h2 id="guideTitle">Añádela a tu inicio</h2><span class="count" id="count">1 DE 3</span></div><div class="track" aria-hidden="true"><span id="track"></span></div>
 <div class="demo" aria-hidden="true">
-<div class="panel" data-panel="0"><p class="mock-title">DEMO · SAFARI INTEGRADO</p><div class="mock-card">Tu acceso está listo</div><div class="mock-toolbar"><div class="mock-tool focus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V2m-4 4 4-4 4 4M7 9H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-2"/></svg></div><div class="mock-tool">↻</div><div class="mock-tool">◉</div></div></div>
-<div class="panel" data-panel="1" hidden><p class="mock-title">DEMO · MENÚ COMPARTIR</p><div class="mock-sheet"><div class="mock-row">Copiar <span>▢</span></div><div class="mock-row focus">Añadir a pantalla de inicio <span>＋</span></div><div class="mock-row">Editar acciones <span>…</span></div></div></div>
-<div class="panel" data-panel="2" hidden><p class="mock-title">DEMO · CONFIRMAR</p><div class="mock-nav"><span>Cancelar</span><span class="mock-add focus">Añadir</span></div><div class="mock-app"><i>♪</i>TikTok</div><div class="mock-toggle"><span>Abrir como app web</span><b></b></div></div>
+<div class="panel" data-panel="0"><div class="ios-safari">
+<div class="ios-header"><span class="mock-tool">×</span><strong>Translation Available</strong><span class="mock-tool">文</span></div>
+<div class="ios-content"><div class="ios-preview"><span class="mini-app">♪</span><div><strong>Pre Shortcut</strong><small>Acceso listo para añadir</small></div></div></div>
+<div class="ios-bottom"><div class="ios-circle">‹</div><div class="ios-capsule"><span class="ios-button ios-focus"><svg viewBox="0 0 24 24"><path d="M12 16V2m-4 4 4-4 4 4M7 9H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-2"/></svg></span><span class="ios-button"><svg viewBox="0 0 24 24"><path d="M20 7a8 8 0 1 0 1 9M20 2v5h-5"/></svg></span><span class="ios-button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 15 3-6 3 6-3-2z"/></svg></span></div></div>
+</div></div>
+<div class="panel" data-panel="1" hidden><div class="ios-share-bg"><div class="ios-share"><div class="ios-handle"></div>
+<div class="ios-site"><span class="ios-icon">♪</span><div><strong>TikTok</strong><small>adrifog.github.io</small></div></div>
+<div class="ios-share-strip"><div class="ios-short-action"><i>⌁</i>AirDrop</div><div class="ios-short-action"><i>●</i>Messages</div><div class="ios-short-action"><i>✉</i>Mail</div><div class="ios-short-action"><i>▤</i>Notes</div></div>
+<div class="ios-actions"><div class="ios-action">Copy <span>▢</span></div><div class="ios-action highlight">Add to Home Screen <span>＋</span></div><div class="ios-action">Edit Actions… <span>…</span></div></div>
+</div></div></div>
+<div class="panel" data-panel="2" hidden><div class="ios-addscreen">
+<div class="ios-add-head"><span class="close">×</span><b>Add to Home Screen</b><span class="ios-real-add ios-focus">Add</span></div>
+<div class="ios-edit"><span class="ios-icon">♪</span><div class="ios-info"><strong>TikTok</strong><small>https://adrifog.github.io/Bloombox-iOS…</small></div></div>
+<div class="ios-toggle-row"><span>Open as Web App</span><span class="ios-switch"></span></div><p class="ios-caption">An icon will be added to your Home Screen.</p>
+</div></div>
 </div>
 <h3 class="step-head" id="head">Toca Compartir</h3><p class="step-detail" id="detail">El botón con una flecha hacia arriba se encuentra en la parte inferior del navegador.</p>
 <div class="step-controls"><button id="prev" type="button" aria-label="Paso anterior">‹</button><div class="dots" aria-label="Pasos de la guía"><button type="button" data-step="0" aria-label="Paso 1"><span></span></button><button type="button" data-step="1" aria-label="Paso 2"><span></span></button><button type="button" data-step="2" aria-label="Paso 3"><span></span></button></div><button id="next" type="button" aria-label="Siguiente paso">›</button></div>
 </section>
-<p class="bottom-note">Maqueta interactiva · los controles del ejemplo solo ilustran los pasos. No instala ni abre una app.</p>
+<p class="bottom-note">Demostración visual de iOS 27 · no son controles del sistema.</p>
 </main>
 <script>
-"use strict";const steps=[["Toca Compartir","El botón con una flecha hacia arriba se encuentra en la parte inferior del navegador."],["Añadir a pantalla de inicio","Busca esa opción en el menú de compartir. Si no aparece, desplázate hasta Editar acciones."],["Confirma y listo","Deja activado «Abrir como app web» y toca Añadir. El icono aparecerá en tu inicio."]];
+"use strict";const steps=[["Toca Compartir","El botón con una flecha hacia arriba se encuentra en la parte inferior del navegador."],["Añadir a pantalla de inicio","Busca «Add to Home Screen» (Añadir a pantalla de inicio). Si no aparece, desplázate hasta Edit Actions."],["Confirma y listo","Deja activado «Abrir como app web» y toca Añadir. El icono aparecerá en tu inicio."]];
 const reduced=matchMedia("(prefers-reduced-motion: reduce)");let current=0,timer=null;
 const by=id=>document.getElementById(id);
 function show(n,auto=false){clearTimeout(timer);current=Math.min(2,Math.max(0,n));by("count").textContent=(current+1)+" DE 3";by("track").style.width=(current+1)*100/3+"%";by("head").textContent=steps[current][0];by("detail").textContent=steps[current][1];by("prev").disabled=current===0;by("next").textContent=current===2?"↻":"›";by("next").setAttribute("aria-label",current===2?"Repetir guía":"Siguiente paso");
