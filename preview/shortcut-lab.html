@@ -20,6 +20,32 @@ button,a.launch{display:block;text-align:center;width:100%;min-height:48px;margi
 button.secondary{background:#ffffff10;color:#e8ddf5}
 .small{font-size:14px;color:#c5b6d5}.error{color:#ffb4ad}
 [hidden]{display:none!important}
+
+.guide{margin:15px 0 20px;padding:14px 12px;border-radius:20px;background:#100d1d;border:1px solid #ffffff24}
+.guide h2{font-size:19px;margin:0 0 4px}.guide .small{margin:0 0 11px}
+.demo{position:relative;height:190px;overflow:hidden;border-radius:16px;background:#201b31;border:1px solid #ffffff16}
+.demo-panel{height:100%;padding:12px;animation:appear .3s ease-out}
+.demo-label{font-size:12px;color:#c5b6d5;text-align:center;margin:2px 0 10px}
+.demo-heading{font-size:15px;font-weight:700;text-align:center;margin:8px}
+.demo-toolbar{display:flex;justify-content:flex-end;gap:10px;position:absolute;left:12px;right:12px;bottom:14px}
+.demo-pill{display:grid;place-items:center;height:46px;width:46px;border-radius:50%;background:#38314c;font-size:22px;color:#fff;position:relative}
+.demo-action{display:flex;align-items:center;justify-content:space-between;padding:11px 13px;background:#332b48;border-radius:12px;font-size:15px;margin:8px 0;position:relative}
+.demo-target{outline:2px solid #e9bfff;box-shadow:0 0 0 5px #c084fc28;animation:hintPulse 1.1s ease-out 3}
+.share-svg{width:24px;height:24px;display:block}
+.device-icon{background:linear-gradient(135deg,#7c3aed,#ad6cff);width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:24px;font-weight:800}
+.demo-top{display:flex;align-items:center;justify-content:space-between;margin:8px 0 19px;font-size:14px}
+.demo-add{border-radius:18px;padding:9px 16px;background:#2563eb;color:#fff;font-weight:700}
+.demo-app{display:flex;align-items:center;gap:12px;padding:9px;font-weight:600}
+.step-text{font-size:15px;margin:10px 0 0;min-height:48px;color:#f4eaff}
+.step-dots{display:flex;gap:7px;justify-content:center;margin:8px 0 0}
+.guide button.step{margin:0;min-width:44px;width:44px;height:44px;min-height:44px;padding:0;background:#ffffff12;color:#fff;border-radius:13px}
+.guide button.step[aria-current="step"]{background:#c084fc;color:#21122d}
+.guide button.replay{font-size:14px;min-height:44px;margin:9px 0 0;padding:8px;background:#ffffff0b;color:#e9d8ff}
+.guide-note{font-size:13px;color:#c5b6d5;margin:8px 0 0}
+@keyframes appear{from{opacity:.2;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes hintPulse{0%,100%{box-shadow:0 0 0 3px #c084fc42}55%{box-shadow:0 0 0 9px #c084fc12}}
+@media(prefers-reduced-motion:reduce){.demo-panel,.demo-target{animation:none}}
+
 </style>
 </head>
 <body><main>
@@ -33,7 +59,30 @@ button.secondary{background:#ffffff10;color:#e8ddf5}
 <p id="error" class="error" role="alert" hidden>El enlace debe ser un acceso válido generado por BloomBox.</p>
 </section>
 <section id="ready" hidden>
-<p id="instructions">En Safari, toca Compartir → Añadir a pantalla de inicio. Después, abre el icono y toca el botón de abajo.</p>
+<p id="instructions">Tu acceso está listo. Añádelo al escritorio siguiendo la demostración.</p>
+<div id="guide" class="guide" hidden>
+<h2>Añade al escritorio</h2>
+<p class="small">Guía visual de tres pasos. Los controles de abajo son una demostración.</p>
+<div class="demo" aria-hidden="true">
+  <div class="demo-panel" data-panel="0">
+    <div class="demo-label">1 · Safari integrado</div><div class="demo-heading">Tu acceso está listo</div>
+    <div class="demo-toolbar"><span class="demo-pill demo-target"><svg class="share-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V2m-4 4 4-4 4 4M7 9H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-2"/></svg></span><span class="demo-pill">↻</span><span class="demo-pill">◉</span></div>
+  </div>
+  <div class="demo-panel" data-panel="1" hidden>
+    <div class="demo-label">2 · Menú Compartir</div><div class="demo-action">Copiar <span>▢</span></div><div class="demo-action demo-target">Añadir a pantalla de inicio <span>＋</span></div><div class="demo-action">Más acciones <span>…</span></div>
+  </div>
+  <div class="demo-panel" data-panel="2" hidden>
+    <div class="demo-label">3 · Confirmar</div><div class="demo-top"><span>Cancelar</span><span class="demo-add demo-target">Add</span></div><div class="demo-app"><span class="device-icon">B</span>Tu app</div>
+  </div>
+</div>
+<p id="stepText" class="step-text"></p>
+<div class="step-dots" aria-label="Pasos de la demostración">
+<button class="step" type="button" data-step="0" aria-label="Paso 1">1</button>
+<button class="step" type="button" data-step="1" aria-label="Paso 2">2</button>
+<button class="step" type="button" data-step="2" aria-label="Paso 3">3</button></div>
+<button id="replay" class="replay" type="button">Repetir animación</button>
+<p class="guide-note">Si no aparece la opción, desplaza la hoja Compartir hasta Editar acciones.</p>
+</div>
 <a class="launch" id="launch" rel="noreferrer">Abrir app en BloomBox</a>
 <button class="secondary" id="reset" type="button">Restablecer prueba</button>
 </section>
@@ -43,6 +92,35 @@ button.secondary{background:#ffffff10;color:#e8ddf5}
 "use strict";
 const valid = value => /^(?:livecontainer|bloombox):\/\/bb-guest\/[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}$/.test(value) && typeof value === "string";
 const by = id => document.getElementById(id);
+
+const standalone = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const stepCopy = [
+  "Toca el botón Compartir real de Safari (el cuadrado con flecha). En el visor integrado suele estar abajo, a la derecha.",
+  "Busca y toca «Añadir a pantalla de inicio» en la hoja de compartir.",
+  "Deja activado «Abrir como app web» y toca Añadir. Abre el icono nuevo desde tu escritorio."
+];
+let timer=null, started=false;
+function stopGuide(){if(timer!==null)clearTimeout(timer);timer=null;}
+function showStep(n,auto){
+  stopGuide();
+  document.querySelectorAll("[data-panel]").forEach(el=>el.hidden=Number(el.dataset.panel)!==n);
+  document.querySelectorAll("[data-step]").forEach(el=>{
+    if(Number(el.dataset.step)===n) el.setAttribute("aria-current","step");else el.removeAttribute("aria-current");
+  });
+  by("stepText").textContent=stepCopy[n];
+  if(auto&&!reduced.matches&&n<2&&!document.hidden)timer=setTimeout(()=>showStep(n+1,true),4000);
+}
+document.querySelectorAll("[data-step]").forEach(el=>el.addEventListener("click",()=>showStep(Number(el.dataset.step),false)));
+by("replay").addEventListener("click",()=>showStep(0,true));
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stopGuide()});
+function updateGuide(target){
+  by("guide").hidden=!target||standalone;
+  by("instructions").textContent=standalone?"Todo listo. Toca para abrir tu app en BloomBox.":"Tu acceso está listo. Sigue estos tres pasos.";
+  if(target&&!standalone&&!started){started=true;showStep(0,true);}
+  if(!target){stopGuide();started=false;}
+}
+
 function readTarget() {
   try {
     const value = decodeURIComponent(location.hash.slice(1));
@@ -55,6 +133,7 @@ function render(){
   by("ready").hidden=!target;
   if(target){by("launch").href=target;by("link").value="";}
   else{by("launch").removeAttribute("href");}
+  updateGuide(target);
 }
 by("prepare").addEventListener("click",()=>{
   const value=by("link").value.trim();
