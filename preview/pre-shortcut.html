@@ -20,7 +20,7 @@ main{max-width:460px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 2
 .card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
 .card-head h2{font-size:18px;letter-spacing:-.25px;margin:0}.count{font-size:12px;font-weight:700;letter-spacing:.4px;color:#c5a8ff}
 .track{height:4px;border-radius:10px;background:#ffffff15;overflow:hidden;margin-bottom:16px}
-.track span{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,#8d80ff,#e9a3fa);width:33.333%;transition:width .35s ease}
+.track span{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,#8d80ff,#e9a3fa);width:25%;transition:width .35s ease}
 .demo{height:178px;position:relative;overflow:hidden;border-radius:18px;background:#141124;border:1px solid #ffffff13}
 .panel{height:100%;padding:14px;animation:enter .35s ease-out;}
 .panel[hidden]{display:none}
@@ -104,40 +104,79 @@ button[disabled]{opacity:.4;cursor:default}
 .ios-caption{margin:7px 11px;color:#99999d;font-size:10px;line-height:1.3}
 @media(max-height:720px){.demo{height:220px}.ios-content{height:105px}}
 @media(prefers-reduced-motion:reduce){.ios-focus,.ios-action.highlight{animation:none}}
+
+/* Share sheet sequence based on iOS 27, fictional contacts for privacy. */
+.demo{height:282px}
+.demo:has([data-panel="1"]:not([hidden])),.demo:has([data-panel="2"]:not([hidden])){height:410px}
+.share-under{background:linear-gradient(145deg,#30235b,#26152f);text-align:center}
+.under-brand{display:flex;gap:7px;align-items:center;font-size:10px;padding:10px;text-align:left;font-weight:650}
+.under-brand img{width:22px;height:22px;border-radius:6px}
+.under-icon{margin:1px auto 3px;width:45px;height:45px;border-radius:13px;display:grid;place-items:center;background:#17171b;box-shadow:inset 0 0 0 1px #ffffff2a;font-size:25px}
+.under-name{font-size:18px}
+.share-real{color:#fff;font-size:10px;position:absolute;overflow:hidden}
+.share-real.collapsed{bottom:7px;left:7px;right:7px;background:linear-gradient(140deg,#8178986b,#69686ba0);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid #ffffff25;border-radius:21px;padding:12px 14px 7px}
+.share-real.expanded{inset:0;border-radius:18px;background:#1c1c1e;padding:10px 12px}
+.share-site{display:flex;align-items:flex-start;gap:10px;padding:0 0 9px;border-bottom:1px solid #ffffff16}
+.share-site strong{display:block;font-size:12px;line-height:1.4}
+.share-site small{display:block;font-size:11px;color:#bbb9c2}
+.share-webicon{display:grid;place-items:center;width:46px;height:46px;border-radius:11px;background:white;color:#838389;flex:none}
+.share-webicon svg{width:25px;height:25px}
+.share-options{display:inline-block;padding:5px 10px;border-radius:99px;background:#ffffff1c;border:1px solid #ffffff18;margin-top:6px;font-size:11px}
+.share-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:9px 0;border-bottom:1px solid #ffffff1a}
+.share-strip>div{min-width:0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:5px;line-height:1.2;font-size:9px}
+.share-strip i{width:43px;height:43px;flex:none;font-style:normal;display:grid;place-items:center}
+.share-strip svg,.share-webicon svg,.share-list svg{stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.share-strip svg{width:25px;height:25px}
+.person{font-size:18px;font-weight:650;border-radius:50%;background:#605bb1}
+.person.p2{background:#b36d91}.person.p3{background:#bc9064}.person.p4{background:#5b9e98}
+.app-square{border-radius:12px;box-shadow:inset 0 1px 1px #fff4}
+.app-square.airdrop{background:linear-gradient(#24b8ff,#0073ed)}.app-square.messages{background:linear-gradient(#64f16a,#08cf32)}.app-square.mail{background:linear-gradient(#21c3fc,#0079eb)}.app-square.bloom{background:linear-gradient(#bf68fb,#6e15ec)}
+.app-square img{width:100%;height:100%;border-radius:12px}
+.share-actions{border-bottom:0;padding-bottom:7px}
+.share-actions i{border-radius:50%;background:#ffffff24}
+.share-list{border-radius:15px;background:#48484a;padding:0 8px;margin-top:6px}
+.share-list>div{display:flex;align-items:center;gap:9px;font-size:12px;height:34px;padding:3px 5px}
+.share-list>div+div{border-top:1px solid #ffffff15}
+.share-list svg{width:18px;height:18px;flex:none}
+.share-target{border-radius:8px;background:#ffffff0b}
+@media(max-width:350px){.share-real.collapsed{padding:9px 9px 6px}.share-real.expanded{padding:9px}.share-strip i{width:36px;height:36px}.share-strip>div{font-size:8px}.share-site strong{font-size:11px}}
 </style></head>
 <body><main>
 <div class="brand"><img src="../assets/bloombox.svg" alt=""><span>BloomBox · Pre Shortcut</span></div>
 <section class="hero"><div class="app-icon" aria-hidden="true">♪</div><h1>TikTok</h1><p>Tu app, a un toque de distancia.</p><div class="ready"><i></i>Acceso listo para añadir</div></section>
 <section class="card" aria-labelledby="guideTitle">
-<div class="card-head"><h2 id="guideTitle">Añádela a tu inicio</h2><span class="count" id="count">1 DE 3</span></div><div class="track" aria-hidden="true"><span id="track"></span></div>
+<div class="card-head"><h2 id="guideTitle">Añádela a tu inicio</h2><span class="count" id="count">1 DE 4</span></div><div class="track" aria-hidden="true"><span id="track"></span></div>
 <div class="demo" aria-hidden="true">
 <div class="panel" data-panel="0"><div class="ios-safari">
-<div class="ios-header"><span class="mock-tool">×</span><strong>Translation Available</strong><span class="mock-tool">文</span></div>
+<div class="ios-header"><span class="mock-tool">×</span><strong>adrifog.github.io</strong><span class="mock-tool">☰</span></div>
 <div class="ios-content"><div class="ios-preview"><span class="mini-app">♪</span><div><strong>Pre Shortcut</strong><small>Acceso listo para añadir</small></div></div></div>
 <div class="ios-bottom"><div class="ios-circle">‹</div><div class="ios-capsule"><span class="ios-button ios-focus"><svg viewBox="0 0 24 24"><path d="M12 16V2m-4 4 4-4 4 4M7 9H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-2"/></svg></span><span class="ios-button"><svg viewBox="0 0 24 24"><path d="M20 7a8 8 0 1 0 1 9M20 2v5h-5"/></svg></span><span class="ios-button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 15 3-6 3 6-3-2z"/></svg></span></div></div>
 </div></div>
-<div class="panel" data-panel="1" hidden><div class="ios-share-bg"><div class="ios-share"><div class="ios-handle"></div>
-<div class="ios-site"><span class="ios-icon">♪</span><div><strong>TikTok</strong><small>adrifog.github.io</small></div></div>
-<div class="ios-share-strip"><div class="ios-short-action"><i>⌁</i>AirDrop</div><div class="ios-short-action"><i>●</i>Messages</div><div class="ios-short-action"><i>✉</i>Mail</div><div class="ios-short-action"><i>▤</i>Notes</div></div>
-<div class="ios-actions"><div class="ios-action">Copy <span>▢</span></div><div class="ios-action highlight">Add to Home Screen <span>＋</span></div><div class="ios-action">Edit Actions… <span>…</span></div></div>
-</div></div></div>
-<div class="panel" data-panel="2" hidden><div class="ios-addscreen">
+<div class="panel" data-panel="1" hidden><div class="ios-safari share-under"><div class="ios-header"><span class="mock-tool">×</span><strong>adrifog.github.io</strong><span class="mock-tool">☰</span></div><div class="under-brand"><img src="../assets/bloombox.svg" alt=""> BloomBox · Pre Shortcut</div><div class="under-icon">♪</div><b class="under-name">TikTok</b></div><div class="share-real collapsed"><div class="share-site"><span class="share-webicon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 16 2-6 6-2-2 6-6 2z"/></svg></span><div><strong>Pre Shortcut · BloomBox</strong><small>adrifog.github.io</small><span class="share-options">Options ›</span></div></div>
+<div class="share-strip share-contacts"><div><i class="person p1">A</i><span>Alex</span></div><div><i class="person p2">M</i><span>María</span></div><div><i class="person p3">D</i><span>Dani</span></div><div><i class="person p4">S</i><span>Sam</span></div></div>
+<div class="share-strip share-apps"><div><i class="app-square airdrop"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="2.5" fill="white" stroke="none"/><path d="M7.4 14.7a6.5 6.5 0 1 1 9.2 0M4.3 17.8a11 11 0 1 1 15.4 0"/><path d="m12 12 5.5 10h-11z" fill="white" stroke="none"/></svg></i><span>AirDrop</span></div><div><i class="app-square messages"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="white" stroke="none" d="M12 3C5.9 3 1 6.7 1 11.4c0 3 2.1 5.6 5.2 7L4 22l6-2.3c.7.1 1.3.1 2 .1 6.1 0 11-3.8 11-8.5S18.1 3 12 3z"/></svg></i><span>Messages</span></div><div><i class="app-square mail"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2" fill="white" stroke="none"/><path d="m3 6 9 7 9-7M3 18l6-6m6 0 6 6" stroke="#9cccf5"/></svg></i><span>Mail</span></div><div><i class="app-square bloom"><img src="../assets/bloombox.svg" alt=""></i><span>BloomBox</span></div></div>
+<div class="share-strip share-actions"><div><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="12" height="14" rx="2"/><path d="M9 7V3h8l4 4v10h-6M17 3v5h4"/></svg></i><span>Copy</span></div><div><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.5" cy="12" r="4.2"/><circle cx="17.5" cy="12" r="4.2"/><path d="M10.7 12h2.6M1 11h1.5m19 0h1.5"/></svg></i><span>Add to<br>Reading List</span></div><div><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c-3-3-7-3-11-1v15c4-2 8-1 11 1 3-2 7-3 11-1V4c-4-2-8-2-11 1v15"/></svg></i><span>Add<br>Bookmark to…</span></div><div><i class="ios-focus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 9 8 8 8-8"/></svg></i><span>View More</span></div></div></div></div>
+<div class="panel" data-panel="2" hidden><div class="share-real expanded"><div class="share-site"><span class="share-webicon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 16 2-6 6-2-2 6-6 2z"/></svg></span><div><strong>Pre Shortcut · BloomBox</strong><small>adrifog.github.io</small><span class="share-options">Options ›</span></div></div>
+<div class="share-strip share-contacts"><div><i class="person p1">A</i><span>Alex</span></div><div><i class="person p2">M</i><span>María</span></div><div><i class="person p3">D</i><span>Dani</span></div><div><i class="person p4">S</i><span>Sam</span></div></div>
+<div class="share-strip share-apps"><div><i class="app-square airdrop"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="2.5" fill="white" stroke="none"/><path d="M7.4 14.7a6.5 6.5 0 1 1 9.2 0M4.3 17.8a11 11 0 1 1 15.4 0"/><path d="m12 12 5.5 10h-11z" fill="white" stroke="none"/></svg></i><span>AirDrop</span></div><div><i class="app-square messages"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="white" stroke="none" d="M12 3C5.9 3 1 6.7 1 11.4c0 3 2.1 5.6 5.2 7L4 22l6-2.3c.7.1 1.3.1 2 .1 6.1 0 11-3.8 11-8.5S18.1 3 12 3z"/></svg></i><span>Messages</span></div><div><i class="app-square mail"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2" fill="white" stroke="none"/><path d="m3 6 9 7 9-7M3 18l6-6m6 0 6 6" stroke="#9cccf5"/></svg></i><span>Mail</span></div><div><i class="app-square bloom"><img src="../assets/bloombox.svg" alt=""></i><span>BloomBox</span></div></div>
+<div class="share-strip share-actions"><div><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="12" height="14" rx="2"/><path d="M9 7V3h8l4 4v10h-6M17 3v5h4"/></svg></i><span>Copy</span></div><div><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.5" cy="12" r="4.2"/><circle cx="17.5" cy="12" r="4.2"/><path d="M10.7 12h2.6M1 11h1.5m19 0h1.5"/></svg></i><span>Add to<br>Reading List</span></div><div><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c-3-3-7-3-11-1v15c4-2 8-1 11 1 3-2 7-3 11-1V4c-4-2-8-2-11 1v15"/></svg></i><span>Add<br>Bookmark to…</span></div><div><i class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 15 8-8 8 8"/></svg></i><span>View Less</span></div></div><div class="share-list"><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 19H4V3h13v8M7 7h7M7 11h4"/><circle cx="16" cy="16" r="4"/><path d="m19 19 3 3"/></svg><span>Find on Page</span></div><div class="share-target ios-focus"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7 12h10m-5-5v10"/></svg><span>Add to Home Screen</span></div></div></div></div>
+<div class="panel" data-panel="3" hidden><div class="ios-addscreen">
 <div class="ios-add-head"><span class="close">×</span><b>Add to Home Screen</b><span class="ios-real-add ios-focus">Add</span></div>
 <div class="ios-edit"><span class="ios-icon">♪</span><div class="ios-info"><strong>TikTok</strong><small>https://adrifog.github.io/Bloombox-iOS…</small></div></div>
 <div class="ios-toggle-row"><span>Open as Web App</span><span class="ios-switch"></span></div><p class="ios-caption">An icon will be added to your Home Screen.</p>
 </div></div>
 </div>
 <h3 class="step-head" id="head">Toca Compartir</h3><p class="step-detail" id="detail">El botón con una flecha hacia arriba se encuentra en la parte inferior del navegador.</p>
-<div class="step-controls"><button id="prev" type="button" aria-label="Paso anterior">‹</button><div class="dots" aria-label="Pasos de la guía"><button type="button" data-step="0" aria-label="Paso 1"><span></span></button><button type="button" data-step="1" aria-label="Paso 2"><span></span></button><button type="button" data-step="2" aria-label="Paso 3"><span></span></button></div><button id="next" type="button" aria-label="Siguiente paso">›</button></div>
+<div class="step-controls"><button id="prev" type="button" aria-label="Paso anterior">‹</button><div class="dots" aria-label="Pasos de la guía"><button type="button" data-step="0" aria-label="Paso 1"><span></span></button><button type="button" data-step="1" aria-label="Paso 2"><span></span></button><button type="button" data-step="2" aria-label="Paso 3"><span></span></button><button type="button" data-step="3" aria-label="Paso 4"><span></span></button></div><button id="next" type="button" aria-label="Siguiente paso">›</button></div>
 </section>
 <p class="bottom-note">Demostración visual de iOS 27 · no son controles del sistema.</p>
 </main>
 <script>
-"use strict";const steps=[["Toca Compartir","El botón con una flecha hacia arriba se encuentra en la parte inferior del navegador."],["Añadir a pantalla de inicio","Busca «Add to Home Screen» (Añadir a pantalla de inicio). Si no aparece, desplázate hasta Edit Actions."],["Confirma y listo","Deja activado «Abrir como app web» y toca Añadir. El icono aparecerá en tu inicio."]];
+"use strict";const steps=[["Toca Compartir","El botón con una flecha hacia arriba se encuentra en la parte inferior del navegador."],["Toca Ver más","Primero aparece la hoja Compartir. Toca «View More» (Ver más), el botón circular con la flecha hacia abajo."],["Añadir a pantalla de inicio","En el menú expandido, toca «Add to Home Screen» (Añadir a pantalla de inicio), debajo de Find on Page."],["Confirma y listo","Deja activado «Abrir como app web» y toca Añadir. El icono aparecerá en tu inicio."]];
 const reduced=matchMedia("(prefers-reduced-motion: reduce)");let current=0,timer=null;
 const by=id=>document.getElementById(id);
-function show(n,auto=false){clearTimeout(timer);current=Math.min(2,Math.max(0,n));by("count").textContent=(current+1)+" DE 3";by("track").style.width=(current+1)*100/3+"%";by("head").textContent=steps[current][0];by("detail").textContent=steps[current][1];by("prev").disabled=current===0;by("next").textContent=current===2?"↻":"›";by("next").setAttribute("aria-label",current===2?"Repetir guía":"Siguiente paso");
+function show(n,auto=false){clearTimeout(timer);current=Math.min(3,Math.max(0,n));by("count").textContent=(current+1)+" DE 4";by("track").style.width=(current+1)*100/4+"%";by("head").textContent=steps[current][0];by("detail").textContent=steps[current][1];by("prev").disabled=current===0;by("next").textContent=current===3?"↻":"›";by("next").setAttribute("aria-label",current===3?"Repetir guía":"Siguiente paso");
 document.querySelectorAll("[data-panel]").forEach(el=>el.hidden=Number(el.dataset.panel)!==current);document.querySelectorAll("[data-step]").forEach(el=>{if(Number(el.dataset.step)===current)el.setAttribute("aria-current","step");else el.removeAttribute("aria-current")});
-if(auto&&!reduced.matches&&current<2&&!document.hidden)timer=setTimeout(()=>show(current+1,true),4500);}
-by("prev").addEventListener("click",()=>show(current-1));by("next").addEventListener("click",()=>current===2?show(0,true):show(current+1));document.querySelectorAll("[data-step]").forEach(el=>el.addEventListener("click",()=>show(Number(el.dataset.step))));document.addEventListener("visibilitychange",()=>{if(document.hidden)clearTimeout(timer)});show(0,true);
+if(auto&&!reduced.matches&&current<3&&!document.hidden)timer=setTimeout(()=>show(current+1,true),5500);}
+by("prev").addEventListener("click",()=>show(current-1));by("next").addEventListener("click",()=>current===3?show(0,true):show(current+1));document.querySelectorAll("[data-step]").forEach(el=>el.addEventListener("click",()=>show(Number(el.dataset.step))));document.addEventListener("visibilitychange",()=>{if(document.hidden)clearTimeout(timer)});show(0,true);
 </script></body></html>
