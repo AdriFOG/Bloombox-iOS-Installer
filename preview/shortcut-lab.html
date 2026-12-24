@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="apple-mobile-web-app-title" content="BloomBox Lab">
+<title>BloomBox · Acceso web de prueba</title>
+<style>
+:root{color-scheme:dark;font:17px system-ui,-apple-system,sans-serif;background:#100d1d;color:#faf8ff}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:max(24px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom))}
+main{width:min(100%,420px);padding:26px;background:#21182f;border:1px solid #ffffff22;border-radius:28px}
+.mark{width:60px;height:60px;display:grid;place-items:center;border-radius:19px;background:linear-gradient(135deg,#7c3aed,#ad6cff);font-size:28px;font-weight:800}
+h1{font-size:26px;margin:18px 0 8px}p{line-height:1.5;color:#d5c8e5;margin:10px 0 18px}
+label{display:block;font-weight:600;margin-bottom:8px}
+input{width:100%;padding:14px 12px;min-height:48px;font:inherit;color:inherit;background:#100d1d;border:1px solid #ffffff30;border-radius:14px}
+button,a.launch{display:block;text-align:center;width:100%;min-height:48px;margin-top:14px;padding:14px 12px;border:0;border-radius:14px;font:inherit;font-weight:700;background:#c084fc;color:#21122d;text-decoration:none;cursor:pointer}
+button.secondary{background:#ffffff10;color:#e8ddf5}
+.small{font-size:14px;color:#c5b6d5}.error{color:#ffb4ad}
+[hidden]{display:none!important}
+</style>
+</head>
+<body><main>
+<div class="mark" aria-hidden="true">B</div>
+<h1>BloomBox Lab</h1>
+<p>Acceso web experimental. Prueba un enlace de una app que tengas instalada en tu propio BloomBox.</p>
+<section id="setup">
+<label for="link">Enlace copiado desde BloomBox</label>
+<input id="link" type="text" inputmode="url" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Pega aquí tu acceso">
+<button id="prepare" type="button">Preparar acceso</button>
+<p id="error" class="error" role="alert" hidden>El enlace debe ser un acceso válido generado por BloomBox.</p>
+</section>
+<section id="ready" hidden>
+<p id="instructions">En Safari, toca Compartir → Añadir a pantalla de inicio. Después, abre el icono y toca el botón de abajo.</p>
+<a class="launch" id="launch" rel="noreferrer">Abrir app en BloomBox</a>
+<button class="secondary" id="reset" type="button">Restablecer prueba</button>
+</section>
+<p class="small">Sin formularios ni analítica. El destino se conserva únicamente en el fragmento de la URL de este dispositivo (puede quedar en el historial de Safari). No se transmite al servidor. BloomBox conserva sus comprobaciones de acceso.</p>
+</main>
+<script>
+"use strict";
+const valid = value => /^(?:livecontainer|bloombox):\/\/bb-guest\/[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}$/.test(value) && typeof value === "string";
+const by = id => document.getElementById(id);
+function readTarget() {
+  try {
+    const value = decodeURIComponent(location.hash.slice(1));
+    return valid(value) ? value : null;
+  } catch { return null; }
+}
+function render(){
+  const target=readTarget();
+  by("setup").hidden=!!target;
+  by("ready").hidden=!target;
+  if(target){by("launch").href=target;by("link").value="";}
+  else{by("launch").removeAttribute("href");}
+}
+by("prepare").addEventListener("click",()=>{
+  const value=by("link").value.trim();
+  by("error").hidden=valid(value);
+  if(!valid(value))return;
+  location.hash=encodeURIComponent(value);
+  render();
+});
+by("reset").addEventListener("click",()=>{
+  history.replaceState(null,"",location.pathname);
+  by("link").value="";
+  by("error").hidden=true;
+  render();
+});
+window.addEventListener("hashchange",render);
+render();
+</script>
+</body></html>
