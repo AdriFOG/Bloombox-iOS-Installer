@@ -46,12 +46,17 @@ button.secondary{background:#ffffff10;color:#e8ddf5}
 @keyframes hintPulse{0%,100%{box-shadow:0 0 0 3px #c084fc42}55%{box-shadow:0 0 0 9px #c084fc12}}
 @media(prefers-reduced-motion:reduce){.demo-panel,.demo-target{animation:none}}
 
+
+body.direct-launch main{width:min(100%,360px);border:0;background:transparent;text-align:center}
+body.direct-launch .mark{margin:0 auto;width:76px;height:76px;font-size:34px}
+body.direct-launch .labintro,body.direct-launch .privacy,body.direct-launch #reset{display:none!important}
+body.direct-launch #instructions{margin:18px 0 12px}
 </style>
 </head>
 <body><main>
 <div class="mark" aria-hidden="true">B</div>
 <h1>BloomBox Lab</h1>
-<p>Acceso web experimental. Prueba un enlace de una app que tengas instalada en tu propio BloomBox.</p>
+<p class="labintro">Acceso web experimental. Prueba un enlace de una app que tengas instalada en tu propio BloomBox.</p>
 <section id="setup">
 <label for="link">Enlace copiado desde BloomBox</label>
 <input id="link" type="text" inputmode="url" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Pega aquí tu acceso">
@@ -86,7 +91,7 @@ button.secondary{background:#ffffff10;color:#e8ddf5}
 <a class="launch" id="launch" rel="noreferrer">Abrir app en BloomBox</a>
 <button class="secondary" id="reset" type="button">Restablecer prueba</button>
 </section>
-<p class="small">Sin formularios ni analítica. El destino se conserva únicamente en el fragmento de la URL de este dispositivo (puede quedar en el historial de Safari). No se transmite al servidor. BloomBox conserva sus comprobaciones de acceso.</p>
+<p class="small privacy">Sin formularios ni analítica. El destino se conserva únicamente en el fragmento de la URL de este dispositivo (puede quedar en el historial de Safari). No se transmite al servidor. BloomBox conserva sus comprobaciones de acceso.</p>
 </main>
 <script>
 "use strict";
@@ -114,6 +119,18 @@ function showStep(n,auto){
 document.querySelectorAll("[data-step]").forEach(el=>el.addEventListener("click",()=>showStep(Number(el.dataset.step),false)));
 by("replay").addEventListener("click",()=>showStep(0,true));
 document.addEventListener("visibilitychange",()=>{if(document.hidden)stopGuide()});
+const autoRequested = new URLSearchParams(location.search).get("auto") === "1";
+let attempted=false;
+function offerDirectLaunch(target){
+  if(!standalone||!autoRequested||!target||attempted)return;
+  attempted=true;
+  document.body.classList.add("direct-launch");
+  by("instructions").textContent="Abriendo en BloomBox…";
+  // Opt-in only: one navigation per cold launch, never auto-confirm or repeat.
+  try { if(!document.hidden) location.assign(target); }
+  catch { by("instructions").textContent="Toca para abrir tu app."; }
+  setTimeout(()=>{by("instructions").textContent="Si iOS no abrió la app, toca el botón.";},1500);
+}
 function updateGuide(target){
   by("guide").hidden=!target||standalone;
   by("instructions").textContent=standalone?"Todo listo. Toca para abrir tu app en BloomBox.":"Tu acceso está listo. Sigue estos tres pasos.";
@@ -134,6 +151,7 @@ function render(){
   if(target){by("launch").href=target;by("link").value="";}
   else{by("launch").removeAttribute("href");}
   updateGuide(target);
+  offerDirectLaunch(target);
 }
 by("prepare").addEventListener("click",()=>{
   const value=by("link").value.trim();
