@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="175 162 888 888">
+<title>BloomExplorer — Bloom ingeniero</title>
+<desc>Bloom original con casco de ingeniero, llave inglesa y carpeta azul, compuesto por ocho capas vectoriales.</desc>
+<defs><linearGradient id="background" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c67bf6"/><stop offset="1" stop-color="#520be9"/></linearGradient></defs>
+<rect x="175" y="162" width="888" height="888" rx="175" fill="url(#background)"/>
+<defs>
+  <linearGradient id="folderBack" x1=".15" y1="0" x2=".85" y2="1">
+    <stop stop-color="#b2f0ff"/><stop offset=".5" stop-color="#52c9f8"/><stop offset="1" stop-color="#118cda"/>
+  </linearGradient>
+  <linearGradient id="folderFront" x1=".12" y1="0" x2=".86" y2="1">
+    <stop stop-color="#8aeaff"/><stop offset=".48" stop-color="#39c7f2"/><stop offset="1" stop-color="#0a9ce7"/>
+  </linearGradient>
+  <linearGradient id="folderShine" x1="0" y1="0" x2=".7" y2=".8">
+    <stop stop-color="#e5fbff" stop-opacity=".8"/><stop offset="1" stop-color="#e5fbff" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<g transform="rotate(-5 575 625)">
+  <path d="M277 432 Q277 379 330 379 H393 Q419 379 435 407 L446 425 Q458 442 486 442 H819 Q875 442 875 498 V808 Q875 867 816 867 H336 Q277 867 277 808Z" fill="#5023a9" opacity=".22" transform="translate(0 12)"/>
+  <path d="M277 432 Q277 379 330 379 H393 Q419 379 435 407 L446 425 Q458 442 486 442 H819 Q875 442 875 498 V808 Q875 867 816 867 H336 Q277 867 277 808Z" fill="url(#folderBack)"/>
+  <path d="M285 431 Q285 388 331 388 H390 Q413 388 428 409" fill="none" stroke="#d0f6ff" stroke-width="7" stroke-linecap="round" opacity=".85"/>
+  <path d="M253 489 Q253 446 301 446 H842 Q897 446 897 502 V815 Q897 881 831 881 H322 Q253 881 253 815Z" fill="url(#folderFront)"/>
+  <path d="M265 498 Q265 456 307 456 H837 Q879 456 886 488" stroke="#dbfbff" opacity=".68" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M270 519 Q272 462 325 462 H615 Q385 479 272 560Z" fill="url(#folderShine)"/>
+</g>
+
+<defs><linearGradient id="bloom0" x1="0.1" y1="0" x2="0.8" y2="1"><stop stop-color="#c6f645"/><stop offset="1" stop-color="#429f20"/></linearGradient></defs><path fill="url(#bloom0)" d="M609 485 C544 508 483 511 449 452 C429 415 431 370 444 342 Q448 335 459 336 C534 330 597 382 607 443 Q612 465 609 485Z"/>
+<defs><linearGradient id="bloom1" x1="0.18" y1="0" x2="0.95" y2="0.95"><stop stop-color="#b9f34e"/><stop offset="0.6" stop-color="#77bf31"/><stop offset="1" stop-color="#51a154"/></linearGradient></defs><path fill="url(#bloom1)" d="M590 464 C706 460 808 515 863 605 C896 660 911 736 892 792 C876 850 843 881 772 894 C714 904 612 905 545 898 C412 889 326 822 325 718 C324 611 429 470 590 464Z"/>
+<defs><linearGradient id="bloom2" x1="0.25" y1="0" x2="0.65" y2="1"><stop stop-color="#ffffff"/><stop offset="0.65" stop-color="#f7f3fc"/><stop offset="1" stop-color="#e3d4f9"/></linearGradient></defs><path fill="url(#bloom2)" d="M590 464 C666 463 721 484 753 519 C794 563 790 635 770 704 C741 803 665 879 545 898 C420 898 326 832 325 721 C322 611 432 470 590 464Z"/>
+<defs><linearGradient id="bloom3" x1="0.2" y1="0" x2="0.85" y2="1"><stop stop-color="#d2fa54"/><stop offset="0.48" stop-color="#91d92a"/><stop offset="1" stop-color="#4ba51e"/></linearGradient></defs><path fill="url(#bloom3)" d="M655 492 C659 421 710 359 775 337 C810 325 850 322 871 330 Q878 332 877 345 C880 426 825 485 764 501 C726 512 694 506 662 502 Q655 501 655 492Z"/><path fill="#429f23" opacity=".22" d="M659 497 C717 438 799 384 875 358 C868 429 824 483 764 501 C722 512 684 505 659 497Z"/>
+<g fill="#15151e"><ellipse cx="477" cy="671.5" rx="32" ry="56" transform="rotate(11 477 671.5)"/><ellipse cx="586" cy="678" rx="32.5" ry="57" transform="rotate(11 586 678)"/></g>
+<defs>
+<linearGradient id="helmetShell" x1=".12" y1="0" x2=".75" y2="1"><stop stop-color="#fff18b"/><stop offset=".42" stop-color="#ffdc36"/><stop offset="1" stop-color="#e69a0c"/></linearGradient>
+<linearGradient id="helmetRidge" x1="0" y1=".1" x2="1" y2=".9"><stop stop-color="#fffbc9"/><stop offset=".5" stop-color="#ffe85d"/><stop offset="1" stop-color="#efb41a"/></linearGradient>
+<linearGradient id="helmetBrim" x1=".1" y1="0" x2=".9" y2="1"><stop stop-color="#fff074"/><stop offset=".55" stop-color="#ffca22"/><stop offset="1" stop-color="#da8a09"/></linearGradient>
+</defs>
+<g transform="rotate(-8 610 455)">
+<path d="M435 474 C438 467 450 460 467 456 C468 356 521 291 601 282 C679 275 755 321 778 399 L789 442 Q825 449 832 465 Q833 482 811 495 Q730 520 605 519 Q494 520 437 497 Q422 490 435 474Z" fill="#a76a0a" opacity=".3" transform="translate(0 10)"/>
+<path d="M462 458 C454 363 511 292 601 283 C678 275 748 318 772 385 L789 451 Q726 481 620 480 Q524 481 462 458Z" fill="url(#helmetShell)"/>
+<path d="M581 287 Q597 283 617 283 Q675 309 680 455 L626 462 Q628 335 581 287Z" fill="#ffbe20" opacity=".68"/>
+<path d="M570 288 Q587 280 606 282 Q650 324 654 460 L615 463 Q615 341 570 288Z" fill="url(#helmetRidge)"/>
+<path d="M485 403 Q501 338 550 316" fill="none" stroke="#fff9ba" stroke-width="13" stroke-linecap="round" opacity=".8"/>
+<path d="M454 454 Q516 474 620 473 Q721 470 784 447 Q803 443 820 455 Q837 468 822 482 Q763 513 620 519 Q508 522 443 499 Q422 491 431 477 Q437 465 454 454Z" fill="url(#helmetBrim)"/>
+<path d="M442 479 Q509 500 620 499 Q749 495 817 467" fill="none" stroke="#fff6a1" stroke-width="8" stroke-linecap="round" opacity=".82"/>
+</g>
+<defs>
+<linearGradient id="wrenchSteel" x1="0" y1=".1" x2="1" y2=".8"><stop stop-color="#f9fdff"/><stop offset=".27" stop-color="#d6e0eb"/><stop offset=".54" stop-color="#9baec4"/><stop offset=".8" stop-color="#c7d4e3"/><stop offset="1" stop-color="#6e819a"/></linearGradient>
+<linearGradient id="wrenchInset" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#64768f"/><stop offset=".48" stop-color="#bccbdd"/><stop offset="1" stop-color="#e6eef7"/></linearGradient>
+<linearGradient id="gripGreen" x1=".1" y1="0" x2=".8" y2="1"><stop stop-color="#c6f645"/><stop offset="1" stop-color="#60a92b"/></linearGradient>
+</defs>
+<g transform="translate(862 720) rotate(25)">
+<path d="M-54 -206 C-90 -180 -106 -139 -95 -99 Q-85 -58 -36 -36 L-32 174 Q-32 195 -12 204 Q0 210 13 204 Q33 196 33 174 L37 -36 Q87 -57 96 -99 C107 -140 90 -181 55 -206 Q48 -211 47 -202 L47 -150 L0 -121 L-47 -150 L-47 -202 Q-47 -211 -54 -206Z" fill="#202947" opacity=".27" transform="translate(9 11)"/>
+<path d="M-54 -206 C-90 -180 -106 -139 -95 -99 Q-85 -58 -36 -36 L-32 174 Q-32 195 -12 204 Q0 210 13 204 Q33 196 33 174 L37 -36 Q87 -57 96 -99 C107 -140 90 -181 55 -206 Q48 -211 47 -202 L47 -150 L0 -121 L-47 -150 L-47 -202 Q-47 -211 -54 -206Z" fill="url(#wrenchSteel)" stroke="#8293ab" stroke-width="3" stroke-linejoin="round"/>
+<path d="M-60 -175 Q-87 -135 -76 -101 Q-67 -68 -34 -52" fill="none" stroke="#fff" stroke-opacity=".78" stroke-width="9" stroke-linecap="round"/>
+<rect x="-13" y="-5" width="26" height="171" rx="13" fill="url(#wrenchInset)" opacity=".8"/>
+<path d="M-17 181 Q0 194 17 181" fill="none" stroke="#f2f8ff" stroke-width="5" stroke-linecap="round" opacity=".65"/>
+</g>
+<g transform="rotate(-19 808 817)">
+<path d="M778 793 Q803 773 830 782 Q853 791 847 816 Q844 840 819 847 Q793 852 778 833 Q766 813 778 793Z" fill="url(#gripGreen)" stroke="#68ac2e" stroke-width="3"/>
+<path d="M785 798 Q805 786 826 791" fill="none" stroke="#d8fb79" stroke-width="7" stroke-linecap="round" opacity=".8"/>
+</g>
+</svg>

@@ -1,0 +1,17 @@
+/* Official companion apps — inherits the existing site palette. */
+#apps{scroll-margin-top:20px}
+.bb-apps-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:880px;margin:0 auto}
+.bb-app-card{display:flex;flex-direction:column;min-width:0;gap:18px;padding:24px;border:1px solid var(--line);border-radius:25px;background:var(--panel);box-shadow:var(--shadow)}
+.bb-app-head{display:flex;align-items:center;gap:16px}
+.bb-app-icon{display:block;width:82px;height:82px;border-radius:20px;flex:none}
+.bb-app-head h3{margin:0;font-size:23px;letter-spacing:-.035em;line-height:1.2}
+.bb-app-head p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.bb-app-desc{color:var(--muted);margin:0;font-size:15px;line-height:1.55}
+.bb-app-status{margin:0;color:var(--muted);font-size:13px;min-height:20px;overflow-wrap:anywhere}
+.bb-app-actions{display:flex;flex-direction:column;gap:9px;margin-top:auto}
+.bb-app-actions .btn{width:100%;min-height:46px;justify-content:center;text-align:center;line-height:1.3;font-size:14px}
+.bb-app-actions button:disabled{opacity:.55;cursor:not-allowed}
+.bb-app-repo{align-self:center;color:var(--accent);font-size:14px;font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.bb-app-help{font-size:12px;color:var(--muted);margin:0;line-height:1.5}
+.bb-app-actions [hidden],.bb-app-card [hidden]{display:none!important}
+@media(max-width:700px){.bb-apps-grid{grid-template-columns:1fr;gap:14px;max-width:450px}.bb-app-card{padding:20px;gap:14px}.bb-app-icon{width:72px;height:72px}.nav-links{flex-wrap:wrap}.nav-links a{flex:0 1 auto!important;white-space:nowrap}html{scroll-padding-top:160px}}
