@@ -41,3 +41,69 @@
 @keyframes bb-update-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media(max-width:650px){.bb-update-step{grid-template-columns:1fr;gap:16px}.bb-update-art{min-height:235px}.bb-update-links .btn{flex:1;justify-content:center}.bb-update-controls{gap:6px}.bb-update-controls .btn{padding-inline:12px}}
 @media(prefers-reduced-motion:reduce){.bb-update *, .bb-update *:before,.bb-update *:after{animation:none!important;transition:none!important}}
+
+/* Homepage only: two links, no embedded tutorial. */
+#actualizar{scroll-margin-top:var(--bb-update-anchor-offset,100px)}
+#actualizar .bb-update-methods{max-width:680px;margin:0 auto;display:flex}
+#actualizar .bb-update-methods a{flex:1;min-width:130px;text-align:center;justify-content:center}
+@media(max-width:650px){#actualizar{scroll-margin-top:180px}}
+/* Standalone guide: use the visible viewport rather than the site's sticky navigation. */
+.bb-update-page,.bb-update-page *{box-sizing:border-box}
+.bb-update-page{margin:0;min-height:100vh;font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;color:#26213a;background:radial-gradient(ellipse at 75% 0%,#e6d9fb,#f7f5fc 55%,#f5f3fb);-webkit-text-size-adjust:100%}
+.bb-update-page .i18n{display:none}
+.bb-update-page:lang(es) .i18n-es,.bb-update-page:lang(en) .i18n-en,.bb-update-page:lang(pt) .i18n-pt{display:inline}
+.bb-update-page [hidden]{display:none!important}
+.bb-update-page a{color:#4b3385;text-decoration:none}
+.bb-update-page a:focus-visible,.bb-update-page button:focus-visible{outline:3px solid #9778ed;outline-offset:3px}
+#bb-update-page{width:min(100%,980px);margin:auto;padding:12px max(14px,env(safe-area-inset-right)) 12px max(14px,env(safe-area-inset-left));padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;min-height:100vh}
+.bb-update-page.is-interactive #bb-update-page{height:100vh;height:var(--bb-screen-height,100dvh);min-height:0}
+.bb-update-header{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;align-items:center;gap:10px;text-align:center;flex:none}
+.bb-update-header h1{font-size:18px;line-height:1.2;margin:0;font-weight:800;letter-spacing:-.025em}
+.bb-update-header small{font-size:12px;color:#74638d}
+.bb-update-back,.bb-update-close{width:40px;height:40px;border-radius:15px;display:grid;place-items:center;background:#ffffffc7;font-size:28px;line-height:1;box-shadow:0 2px 10px #39265e0b}
+.bb-update-meter{flex:none;width:100%;height:5px;background:#ded5ef;border-radius:10px;overflow:hidden}
+.bb-update-meter i{display:block;width:25%;height:100%;background:#7955ce;border-radius:10px;transition:width .3s ease}
+.bb-update-page .bb-update-content{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.bb-update-page.is-interactive .bb-update-route:not([hidden]){height:100%;display:flex;flex-direction:column;min-height:0}
+.bb-update-page .bb-update-step{border:0;background:#ffffffb8;border-radius:22px;padding:12px;gap:12px;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:0}
+.bb-update-page.is-interactive .bb-update-step:not([hidden]){flex:1;min-height:0}
+.bb-update-page .bb-update-art{min-height:0;height:100%;max-height:420px;align-self:center;padding:8px;position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);place-items:center;overflow:hidden}
+.bb-update-page .bb-update-device{flex:none;transform:scale(var(--bb-art-scale,1));transform-origin:center;box-shadow:0 9px 20px #39295e40}
+.bb-update-page .bb-update-copy h3{font-size:clamp(20px,3.5vw,29px);line-height:1.12;letter-spacing:-.025em;margin:0 0 7px}
+.bb-update-page .bb-update-copy p{font-size:clamp(14px,3.5vw,17px);line-height:1.4;margin:0 0 8px}
+.bb-update-page .bb-update-warning{font-size:12px;line-height:1.35;padding:7px 9px;margin:0 0 8px;border-radius:10px}
+.bb-update-page .bb-update-note{font-size:12px!important;line-height:1.35;color:#655977}
+.bb-update-page .bb-update-links{display:flex;gap:6px;flex-wrap:wrap}
+.bb-update-page .btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 11px;border:0;border-radius:13px;line-height:1.2;font-family:inherit;font-size:13px;font-weight:700;text-align:center;text-decoration:none;cursor:pointer}
+.bb-update-page .btn.dark{color:white;background:#31244d}
+.bb-update-page .btn.light{color:#31244d;background:white;border:1px solid #e7dff2}
+.bb-update-page .btn:disabled{opacity:.4;cursor:default}
+.bb-update-page .bb-update-links .btn{flex:1 1 auto;font-size:12px;min-height:38px}
+.bb-update-footer{flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;background:#ffffffb8;border-radius:18px;padding:8px}
+.bb-update-footer span[data-update-position]{font-size:13px;font-weight:700;color:#625477;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bb-update-footer .btn{min-height:44px;font-size:14px}
+@media(max-width:700px){
+ #bb-update-page{gap:7px}
+ .bb-update-page .bb-update-step{display:flex;flex-direction:column;justify-content:center;padding:10px;gap:8px}
+ .bb-update-page.is-interactive .bb-update-step:not([hidden]){min-height:min-content}
+ .bb-update-page .bb-update-art{flex:1 1 165px;min-height:96px;max-height:240px;height:auto;align-self:stretch;width:100%;border-radius:16px}
+ .bb-update-page .bb-update-copy{flex:none}
+ .bb-update-page .bb-update-copy h3{font-size:22px}
+ .bb-update-page .bb-update-copy p{font-size:14px}
+ .bb-update-page .bb-update-links .btn{min-height:38px}
+}
+@media(max-height:610px) and (max-width:700px){
+ #bb-update-page{padding-top:5px;padding-bottom:max(5px,env(safe-area-inset-bottom));gap:5px}
+ .bb-update-page .bb-update-header h1{font-size:16px}
+ .bb-update-page .bb-update-header small{font-size:11px}
+ .bb-update-back,.bb-update-close{width:36px;height:36px}
+ .bb-update-page .bb-update-step{padding:8px;gap:7px}
+ .bb-update-page .bb-update-art{flex-basis:102px;min-height:76px}
+ .bb-update-page .bb-update-copy h3{font-size:19px;margin:0 0 5px}
+ .bb-update-page .bb-update-copy p{font-size:13px;line-height:1.32;margin-bottom:6px}
+ .bb-update-page .bb-update-warning{font-size:11.5px;padding:6px 8px;margin-bottom:6px}
+ .bb-update-footer{padding:5px}
+ .bb-update-page .bb-update-links .btn{min-height:35px}
+}
+@media(max-width:350px){.bb-update-page .bb-update-copy h3{font-size:19px}.bb-update-page .bb-update-links .btn{font-size:11px;padding:6px}.bb-update-page .bb-update-copy p{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.bb-update-page *{animation:none!important;transition:none!important}}
