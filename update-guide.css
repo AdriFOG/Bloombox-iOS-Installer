@@ -1,0 +1,43 @@
+/* Dedicated BloomBox update guide; scoped to avoid changing the installer. */
+#actualizar{scroll-margin-top:90px}
+.hero .actions:has(.bb-update-cta){flex-wrap:wrap}
+.bb-update-cta{gap:8px}
+.bb-update-cta>span[aria-hidden]{font-size:1.35em;line-height:1}
+.bb-update-card{background:rgba(255,255,255,.84);border:1px solid #fff;border-radius:28px;padding:clamp(16px,3vw,32px);box-shadow:0 16px 60px #39265e15;color:#26213a}
+.bb-update-warning{background:#fff5df;border:1px solid #e8cf96;border-radius:15px;padding:13px 16px;color:#6b480b;line-height:1.55;font-size:.95rem}
+.bb-update-methods{display:flex;gap:10px;margin:20px 0 12px;flex-wrap:wrap}
+.bb-update-methods button{flex:1;min-width:140px;cursor:pointer}
+.bb-update-methods button[aria-pressed="true"]{background:#31244d;color:#fff;border-color:#31244d}
+.bb-update-note{font-size:.92rem;color:#514765;line-height:1.5;margin:12px 0}
+.bb-update-step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:clamp(18px,4vw,50px);padding:18px 0;border-bottom:1px solid #e6dff0}
+.bb-update-step[hidden],.bb-update [hidden]{display:none!important}
+.bb-update-art{min-height:255px;display:grid;place-items:center;background:radial-gradient(ellipse at 30% 20%,#f1daff,#c9baf6 68%,#e4daf9);border-radius:22px;padding:20px;overflow:hidden}
+.bb-update-device{width:min(100%,180px);padding:7px;border-radius:25px;background:#282433;box-shadow:0 12px 30px #39295e55}
+.bb-update-device.pc{width:min(100%,320px);border-radius:14px 14px 8px 8px;padding:9px;position:relative;margin-bottom:7px}
+.bb-update-device.pc:after{content:"";position:absolute;background:#bdb6cd;bottom:-7px;left:-4%;width:108%;height:8px;border-radius:0 0 12px 12px}
+.bb-update-screen{min-height:210px;background:#f7f4fc;border-radius:19px;padding:12px 9px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#291d44}
+.bb-update-device.pc .bb-update-screen{min-height:175px;border-radius:7px}
+.bb-update-top{width:100%;text-align:center;font-weight:800;font-size:13px;margin-bottom:4px}
+.bb-update-screen img{object-fit:contain}
+.bb-update-chip,.bb-update-target{width:100%;padding:8px 7px;border-radius:8px;background:#fff;font-size:11px;line-height:1.3;overflow-wrap:anywhere;color:#35284d;text-align:center;font-weight:650}
+.bb-update-target{background:#5a3da1;color:white;position:relative;box-shadow:0 0 0 3px #a98bf4}
+.bb-update-target:after{content:"";position:absolute;inset:-4px;border:2px solid #8765d9;border-radius:12px;animation:bb-update-tap 1.6s ease-out 3;pointer-events:none}
+.bb-update-terminal{display:block;width:100%;border-radius:8px;padding:13px 8px;background:#241d38;color:#e7e0ff;font-size:12px;line-height:1.7;overflow-wrap:anywhere}
+.bb-update-terminal span{color:#b8f99a}
+.bb-update-progress{width:100%;height:7px;border-radius:9px;background:#e1d7f1;overflow:hidden}
+.bb-update-progress i{display:block;height:100%;background:#7553ce;width:100%;transform-origin:left;animation:bb-update-fill 2.2s ease-out both}
+.bb-update-copy{min-width:0}
+.bb-update-copy small{color:#74638d;font-weight:700}
+.bb-update-copy h3{font-size:clamp(21px,3vw,28px);margin:8px 0}
+.bb-update-copy p{line-height:1.6;margin:0 0 16px}
+.bb-update-links,.bb-update-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.bb-update-links .btn{font-size:.9rem}
+.bb-update-controls{justify-content:space-between;padding-top:17px}
+.bb-update-controls button:disabled{opacity:.45;cursor:default}
+.bb-update-controls span{font-variant-numeric:tabular-nums}
+.bb-update-step.is-update-current .bb-update-art{animation:bb-update-arrive .34s ease-out both}
+@keyframes bb-update-arrive{from{opacity:.45;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bb-update-tap{from{transform:scale(1);opacity:.8}to{transform:scale(1.13);opacity:0}}
+@keyframes bb-update-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(max-width:650px){.bb-update-step{grid-template-columns:1fr;gap:16px}.bb-update-art{min-height:235px}.bb-update-links .btn{flex:1;justify-content:center}.bb-update-controls{gap:6px}.bb-update-controls .btn{padding-inline:12px}}
+@media(prefers-reduced-motion:reduce){.bb-update *, .bb-update *:before,.bb-update *:after{animation:none!important;transition:none!important}}
